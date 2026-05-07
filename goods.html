@@ -198,6 +198,16 @@
       border-radius: 6px;
       box-shadow: 0 8px 40px rgba(0,0,0,0.1);
     }
+    .goods-t-sample {
+      width: 100%;
+      max-width: 480px;
+      height: auto;
+      display: block;
+      margin: 0 auto 2rem;
+      border-radius: 6px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+    }
+
     .price-table {
       display: flex; flex-direction: column; gap: 0.6rem;
       margin-bottom: 1.2rem;
@@ -210,6 +220,27 @@
     .price-preorder {
       background: #f0fdf4;
       border: 1.5px solid var(--forest);
+    }
+    .price-ended {
+      background: #f5f5f5;
+      border-color: rgba(66,66,66,0.2);
+      opacity: 0.65;
+    }
+    .ended-tag {
+      display: inline-block;
+      font-size: 0.62rem; font-weight: 700;
+      letter-spacing: 0.1em;
+      background: rgba(66,66,66,0.15);
+      color: rgba(66,66,66,0.6);
+      padding: 1px 6px; border-radius: 2px;
+      margin-left: 0.4rem; vertical-align: middle;
+    }
+    .price-amount-ended {
+      text-decoration: line-through;
+      color: rgba(66,66,66,0.4);
+    }
+    .price-amount-ended .price-off {
+      color: rgba(66,66,66,0.35);
     }
     .price-door {
       background: var(--paper2);
@@ -242,6 +273,56 @@
       border-radius: 4px;
       padding: 0.75rem 1.1rem;
       margin-bottom: 1.5rem;
+    }
+
+    .pickup-notice {
+      margin-top: 1.2rem;
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      border-radius: 4px;
+      padding: 1.1rem 1.2rem;
+    }
+    .pickup-title {
+      font-size: 0.85rem; font-weight: 700;
+      color: #92400e; margin-bottom: 0.8rem;
+      letter-spacing: 0.02em;
+    }
+    .pickup-list {
+      list-style: none; padding: 0;
+      display: flex; flex-direction: column; gap: 0.55rem;
+    }
+    .pickup-list li {
+      font-size: 0.83rem; line-height: 1.65;
+      color: rgba(66,66,66,0.75);
+      display: flex; align-items: baseline; gap: 0.6rem;
+    }
+    .pickup-label {
+      font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.1em; white-space: nowrap;
+      background: #fcd34d; color: #78350f;
+      padding: 1px 7px; border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .closed-notice {
+      display: flex; align-items: flex-start; gap: 1rem;
+      background: #fef2f2;
+      border: 1.5px solid #fca5a5;
+      border-radius: 4px;
+      padding: 1rem 1.2rem;
+      margin-top: 1.2rem;
+    }
+    .closed-icon {
+      font-size: 1rem; color: #dc2626; font-weight: 700;
+      margin-top: 2px; flex-shrink: 0;
+    }
+    .closed-title {
+      font-size: 0.88rem; font-weight: 700;
+      color: #dc2626; margin-bottom: 0.3rem;
+    }
+    .closed-body {
+      font-size: 0.82rem; line-height: 1.7;
+      color: rgba(66,66,66,0.65);
     }
 
     .deadline-notice {
@@ -341,7 +422,7 @@
       <div class="page-hero-bg"></div>
       <span class="eyebrow">Goods</span>
       <h1>オフィシャルTシャツ</h1>
-      <p class="hero-sub">先行予約受付中 ── 5月6日（水）まで</p>
+      <p class="hero-sub">当日会場にて数量限定販売</p>
     </div>
 
     <!-- ═══ GOODS SECTION ═══ -->
@@ -349,14 +430,15 @@
       <div class="goods-inner">
 
         <p class="goods-intro">
-          カニ坂ロックフェスティバル2026 オフィシャルTシャツの先行予約を受け付けております。<br>
-          下記フォームよりお申し込みください。
+          カニ坂ロックフェスティバル2026 オフィシャルTシャツです。
         </p>
 
+        <img src="images/TshirtsSample.jpg" alt="カニ坂ロックフェスティバル2026 オフィシャルTシャツ" class="goods-t-sample" loading="lazy">
+
         <div class="price-table">
-          <div class="price-row price-preorder">
-            <div class="price-badge">先行予約</div>
-            <div class="price-amount">¥2,500<span class="price-off"> （500円OFF）</span></div>
+          <div class="price-row price-preorder price-ended">
+            <div class="price-badge">先行予約 <span class="ended-tag">受付終了</span></div>
+            <div class="price-amount price-amount-ended">¥2,500<span class="price-off"> （500円OFF）</span></div>
           </div>
           <div class="price-row price-door">
             <div class="price-badge">当日販売</div>
@@ -364,24 +446,22 @@
           </div>
         </div>
 
-        <div class="stock-notice">
-          当日販売は数に限りがあります。確実にお求めの方はぜひ先行予約をご利用ください。
+        <div class="closed-notice">
+          <span class="closed-icon">✕</span>
+          <div>
+            <p class="closed-title">先行予約受付を締め切りました</p>
+            <p class="closed-body">当日会場にて数量限定で販売いたします。お早めにお求めください。</p>
+          </div>
         </div>
 
-        <div class="deadline-notice">
-          <span class="deadline-label">予約受付期限</span>
-          <span class="deadline-date">2026年5月6日（水）まで</span>
-        </div>
-
-        <div class="form-wrap" id="formWrap">
-          <iframe
-            id="googleForm"
-            src="https://docs.google.com/forms/d/e/1FAIpQLScZt5NHu93ZjtuigtsfktRigUn80TZK8MQf_WNhJO3plxzRkw/viewform?embedded=true"
-            width="640"
-            height="5320"
-            frameborder="0"
-            marginheight="0"
-            marginwidth="0">読み込んでいます…</iframe>
+        <div class="pickup-notice">
+          <p class="pickup-title">📦 ご予約の方へ — 受け取り方法</p>
+          <ul class="pickup-list">
+            <li><span class="pickup-label">本祭日程</span>2026年5月23日（土）・24日（日）@ 福生かに坂公園</li>
+            <li><span class="pickup-label">受取場所</span>本祭当日、会場内「本部テント」にてお受け取りください</li>
+            <li><span class="pickup-label">お支払い</span>現金または カニー券 がご利用いただけます</li>
+            <li><span class="pickup-label">受取方法</span>ご予約時に登録されたお名前をスタッフにお伝えください</li>
+          </ul>
         </div>
 
       </div>
