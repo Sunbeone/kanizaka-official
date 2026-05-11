@@ -190,7 +190,7 @@
       background: rgba(245,245,240,0.98);
       border-top-color: rgba(66,66,66,0.08);
     }
-    .hdr-mobile.open { max-height: 260px; }
+    .hdr-mobile.open { max-height: 400px; }
     .hdr-mobile a {
       display: block; padding: 1rem 1.5rem;
       font-size: 0.82rem; letter-spacing: 0.24em; text-transform: uppercase;
@@ -206,6 +206,86 @@
       .hdr-ham  { display: none !important; }
       .hdr-mobile { display: none !important; }
     }
+
+    /* ═══ DROPDOWN NAV ═══ */
+    .hdr-nav { align-items: center; }
+    .nav-dropdown { position: relative; display: flex; align-items: center; }
+    .nav-dropdown .dropdown-parent {
+      display: flex; align-items: center; gap: 5px;
+      white-space: nowrap;
+    }
+    .nav-caret {
+      display: inline-block;
+      width: 6px; height: 6px;
+      border-right: 1.5px solid currentColor;
+      border-bottom: 1.5px solid currentColor;
+      transform: rotate(45deg) translateY(-2px);
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .nav-dropdown:hover .nav-caret { transform: rotate(-135deg) translateY(2px); }
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 16px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-6px);
+      background: rgba(22,22,22,0.93);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 4px;
+      min-width: 128px;
+      padding: 0.3rem 0;
+      box-shadow: 0 14px 44px rgba(0,0,0,0.42);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 200;
+    }
+    .nav-dropdown:hover .dropdown-menu {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    .dropdown-menu a {
+      display: block;
+      padding: 0.55rem 1.2rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6) !important;
+      text-shadow: none !important;
+      white-space: nowrap;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+    .dropdown-menu a:last-child { border-bottom: none; }
+    .dropdown-menu a::after { display: none !important; }
+    .dropdown-menu a:hover { color: #7BC67E !important; background: rgba(255,255,255,0.04); }
+    .hdr-mobile .mobile-group-label {
+      display: block;
+      padding: 0.6rem 1.5rem 0.2rem;
+      font-size: 0.58rem;
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      pointer-events: none;
+      border-bottom: none;
+    }
+    .hdr.scrolled .hdr-mobile .mobile-group-label { color: rgba(66,66,66,0.32); }
+    .hdr-mobile a.mobile-sub {
+      padding: 0.65rem 1.5rem 0.65rem 2.4rem;
+      font-size: 0.76rem;
+      letter-spacing: 0.18em;
+      color: rgba(255,255,255,0.55);
+      border-bottom-color: rgba(255,255,255,0.04);
+    }
+    .hdr.scrolled .hdr-mobile a.mobile-sub {
+      color: rgba(66,66,66,0.5);
+      border-bottom-color: rgba(66,66,66,0.04);
+    }
+    .hdr-mobile a.mobile-sub:hover { color: var(--forest); }
 
     /* ═══ PAGE HERO (About) ═══ */
     .page-hero {
@@ -226,13 +306,14 @@
       z-index: 0;
     }
     .page-hero > *:not(.page-hero-bg) { position: relative; z-index: 1; }
-    .page-hero .eyebrow { color: rgba(255,255,255,0.42); justify-content: center; display: block; }
     .page-hero h1 {
       font-size: clamp(1.35rem, 5vw, 3.2rem);
-      font-weight: 300;
-      letter-spacing: -0.02em;
-      color: rgba(255,255,255,0.88);
-      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: rgba(255,255,255,0.9);
+      line-height: 1.2;
+      text-transform: uppercase;
+      font-family: 'Inter', sans-serif;
     }
 
     /* ═══ MESSAGE ═══ */
@@ -466,54 +547,6 @@
       border-radius: 2px;
     }
 
-    /* ═══ NOTES ═══ */
-    .notes {
-      background: var(--paper2);
-      padding: 5.5rem 0 6rem;
-    }
-    .notes-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 2.8rem;
-    }
-    @media (min-width: 768px) {
-      .notes-grid { grid-template-columns: repeat(2, 1fr); gap: 3.5rem; }
-    }
-    .notes-block-title {
-      display: block;
-      font-size: 0.74rem;
-      letter-spacing: 0.44em;
-      text-transform: uppercase;
-      color: var(--forest);
-      font-weight: 600;
-      margin-bottom: 1.2rem;
-      padding-bottom: 0.8rem;
-      border-bottom: 1px solid rgba(46,125,50,0.2);
-    }
-    .notes-block ul { list-style: none; padding: 0; }
-    .notes-block li {
-      font-size: 0.93rem;
-      line-height: 1.75;
-      color: rgba(66,66,66,0.72);
-      padding: 0.65rem 0 0.65rem 1.4rem;
-      border-bottom: 1px solid rgba(66,66,66,0.07);
-      position: relative;
-    }
-    .notes-block li:last-child { border-bottom: none; }
-    .notes-block li::before {
-      content: '—';
-      position: absolute;
-      left: 0;
-      color: var(--forest);
-      font-size: 0.75rem;
-      top: 0.82rem;
-    }
-    @media (max-width: 767px) {
-      .notes { padding: 4rem 0 4.5rem; }
-      .notes-grid { gap: 2.2rem; }
-      .notes-block li { font-size: 0.88rem; }
-    }
-
     /* ═══ FOOTER ═══ */
     .site-footer {
       background: var(--forest);
@@ -592,11 +625,25 @@
     <div class="hdr-inner">
       <a href="index.html" class="hdr-brand"></a>
       <nav class="hdr-nav">
-        <a href="index.html">Home</a>
-        <a href="#message">Message</a>
-        <a href="#concept">Concept</a>
-        <a href="#currency">Currency</a>
-        <a href="#notes">Notes</a>
+        <div class="nav-dropdown">
+          <a href="index.html" class="dropdown-parent">Home <i class="nav-caret"></i></a>
+          <div class="dropdown-menu">
+            <a href="index.html#lineup">Lineup</a>
+            <a href="index.html#timetable">Timetable</a>
+            <a href="index.html#gallery">Gallery</a>
+            <a href="index.html#access">Access</a>
+            <a href="index.html#notes">Notes</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <a href="about.html" class="dropdown-parent" style="color:var(--forest2)">About <i class="nav-caret"></i></a>
+          <div class="dropdown-menu">
+            <a href="#message">Message</a>
+            <a href="#concept">Concept</a>
+            <a href="#currency">Currency</a>
+          </div>
+        </div>
+        <a href="extralive.html">Ex Live</a>
         <a href="goods.html">Goods</a>
       </nav>
       <button class="hdr-ham" id="hdrHam" aria-label="メニューを開く">
@@ -604,11 +651,17 @@
       </button>
     </div>
     <nav class="hdr-mobile" id="hdrMobile">
-      <a href="index.html">Home</a>
-      <a href="#message">Message</a>
-      <a href="#concept">Concept</a>
-      <a href="#currency">Currency</a>
-      <a href="#notes">Notes</a>
+      <span class="mobile-group-label">Home</span>
+      <a class="mobile-sub" href="index.html#lineup">Lineup</a>
+      <a class="mobile-sub" href="index.html#timetable">Timetable</a>
+      <a class="mobile-sub" href="index.html#gallery">Gallery</a>
+      <a class="mobile-sub" href="index.html#access">Access</a>
+      <a class="mobile-sub" href="index.html#notes">Notes</a>
+      <span class="mobile-group-label">About</span>
+      <a class="mobile-sub" href="#message">Message</a>
+      <a class="mobile-sub" href="#concept">Concept</a>
+      <a class="mobile-sub" href="#currency">Currency</a>
+      <a href="extralive.html">Ex Live</a>
       <a href="goods.html">Goods</a>
     </nav>
   </header>
@@ -618,8 +671,7 @@
     <!-- PAGE HERO -->
     <div class="page-hero">
       <div class="page-hero-bg"></div>
-      <span class="eyebrow">About</span>
-      <h1>福生カニ坂ロックフェスティバル</h1>
+      <h1>ABOUT</h1>
     </div>
 
     <!-- ═══ MESSAGE ═══ -->
@@ -731,40 +783,6 @@
         </div>
       </div>
 
-    </section>
-
-    <!-- ═══ NOTES ═══ -->
-    <section id="notes" class="notes">
-      <div class="container">
-        <span class="eyebrow reveal">Notes</span>
-        <h2 class="section-heading reveal d1" style="margin-bottom:2.8rem">注意事項</h2>
-
-        <div class="notes-grid">
-
-          <div class="notes-block reveal d1">
-            <span class="notes-block-title">会場について</span>
-            <ul>
-              <li>駐車場はありません。迷惑駐車はお断りいたします。</li>
-              <li>かに坂公園近隣道路およびS&Dフィールド福生（市営競技場）は駐車禁止です。</li>
-              <li>会場へは、徒歩 or 自転車でお越しください。（自転車は駐輪場に！）</li>
-              <li>会場では現金が使えません。日本円を「カニー券」に替えてお楽しみください。</li>
-              <li>テント等での宿泊は出来ません。</li>
-              <li>次の人の為にトイレは綺麗に使いましょう。</li>
-            </ul>
-          </div>
-
-          <div class="notes-block reveal d2">
-            <span class="notes-block-title">ゴミに関するお願い</span>
-            <ul>
-              <li>会場内にゴミ箱はありません。</li>
-              <li>飲食物の持ち込みは禁止ではありませんが、ゴミは各自で持ち帰って下さい。</li>
-              <li>帰宅途中でのポイ捨ても禁止です。特に自販機のゴミ箱とか絶対ダメ！</li>
-              <li>会場内で購入した飲食物の容器は、買ったお店で回収するので楽ですよ♪</li>
-            </ul>
-          </div>
-
-        </div>
-      </div>
     </section>
 
   </main>

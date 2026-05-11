@@ -218,7 +218,7 @@
       background: rgba(245,245,240,0.98);
       border-top-color: rgba(66,66,66,0.08);
     }
-    .hdr-mobile.open { max-height: 320px; }
+    .hdr-mobile.open { max-height: 560px; }
     .hdr-mobile a {
       display: block; padding: 1rem 1.5rem;
       font-size: 0.82rem; letter-spacing: 0.24em; text-transform: uppercase;
@@ -1160,6 +1160,43 @@
     .concept-card:hover .concept-card-rule { transform: scaleX(1); }
 
     /* ═══════════════════════════════════
+       EX LIVE BANNER
+    ═══════════════════════════════════ */
+    .extralive-banner-section {
+      background: var(--paper2);
+      border-top: 1px solid rgba(66,66,66,0.08);
+    }
+    .extralive-banner-link {
+      display: block; text-decoration: none;
+      transition: background 0.2s;
+    }
+    .extralive-banner-link:hover { background: rgba(66,66,66,0.04); }
+    .extralive-banner-inner {
+      max-width: 1280px; margin: 0 auto;
+      padding: 2rem 1.5rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .extralive-banner-eyebrow {
+      display: block; font-size: 0.62rem; font-weight: 700;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--forest2); margin-bottom: 0.35rem;
+    }
+    .extralive-banner-title {
+      font-size: 0.95rem; font-weight: 600;
+      color: var(--charcoal); letter-spacing: 0.02em;
+    }
+    .extralive-banner-cta {
+      font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 0.12em; color: var(--forest);
+      white-space: nowrap;
+      transition: transform 0.2s;
+    }
+    .extralive-banner-link:hover .extralive-banner-cta { transform: translateX(4px); }
+    @media (max-width: 767px) {
+      .extralive-banner-inner { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+    }
+
+    /* ═══════════════════════════════════
        GOODS BANNER
     ═══════════════════════════════════ */
     .goods-banner-section {
@@ -1464,6 +1501,89 @@
     .access-block li { margin-bottom: 0.1rem; }
 
     /* ═══════════════════════════════════
+       DROPDOWN NAV
+    ═══════════════════════════════════ */
+    .hdr-nav { align-items: center; }
+    .nav-dropdown { position: relative; display: flex; align-items: center; }
+    .nav-dropdown .dropdown-parent {
+      display: flex; align-items: center; gap: 5px;
+      white-space: nowrap;
+    }
+    .nav-caret {
+      display: inline-block;
+      width: 6px; height: 6px;
+      border-right: 1.5px solid currentColor;
+      border-bottom: 1.5px solid currentColor;
+      transform: rotate(45deg) translateY(-2px);
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .nav-dropdown:hover .nav-caret { transform: rotate(-135deg) translateY(2px); }
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 16px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-6px);
+      background: rgba(22,22,22,0.93);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 4px;
+      min-width: 128px;
+      padding: 0.3rem 0;
+      box-shadow: 0 14px 44px rgba(0,0,0,0.42);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 200;
+    }
+    .nav-dropdown:hover .dropdown-menu {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    .dropdown-menu a {
+      display: block;
+      padding: 0.55rem 1.2rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6) !important;
+      text-shadow: none !important;
+      white-space: nowrap;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+    .dropdown-menu a:last-child { border-bottom: none; }
+    .dropdown-menu a::after { display: none !important; }
+    .dropdown-menu a:hover { color: #7BC67E !important; background: rgba(255,255,255,0.04); }
+    /* Mobile sub-items */
+    .hdr-mobile .mobile-group-label {
+      display: block;
+      padding: 0.6rem 1.5rem 0.2rem;
+      font-size: 0.58rem;
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      pointer-events: none;
+      border-bottom: none;
+    }
+    .hdr.scrolled .hdr-mobile .mobile-group-label { color: rgba(66,66,66,0.32); }
+    .hdr-mobile a.mobile-sub {
+      padding: 0.65rem 1.5rem 0.65rem 2.4rem;
+      font-size: 0.76rem;
+      letter-spacing: 0.18em;
+      color: rgba(255,255,255,0.55);
+      border-bottom-color: rgba(255,255,255,0.04);
+    }
+    .hdr.scrolled .hdr-mobile a.mobile-sub {
+      color: rgba(66,66,66,0.5);
+      border-bottom-color: rgba(66,66,66,0.04);
+    }
+    .hdr-mobile a.mobile-sub:hover { color: var(--forest); }
+
+    /* ═══════════════════════════════════
        ABOUT LINK BUTTON
     ═══════════════════════════════════ */
     .about-link-wrap {
@@ -1673,11 +1793,25 @@
   <header class="hdr" id="hdr">
     <div class="hdr-inner">
       <nav class="hdr-nav">
-        <a href="#lineup">Lineup</a>
-        <a href="#extra-live">Ex Live</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#access">Access</a>
-        <a href="about.html">About</a>
+        <div class="nav-dropdown">
+          <a href="#top" class="dropdown-parent">Home <i class="nav-caret"></i></a>
+          <div class="dropdown-menu">
+            <a href="#lineup">Lineup</a>
+            <a href="#timetable">Timetable</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#access">Access</a>
+            <a href="#notes">Notes</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <a href="about.html" class="dropdown-parent">About <i class="nav-caret"></i></a>
+          <div class="dropdown-menu">
+            <a href="about.html#message">Message</a>
+            <a href="about.html#concept">Concept</a>
+            <a href="about.html#currency">Currency</a>
+          </div>
+        </div>
+        <a href="extralive.html">Ex Live</a>
         <a href="goods.html">Goods</a>
       </nav>
       <button class="hdr-ham" id="hdrHam" aria-label="メニューを開く">
@@ -1685,11 +1819,17 @@
       </button>
     </div>
     <nav class="hdr-mobile" id="hdrMobile">
-      <a href="#lineup">Lineup</a>
-      <a href="#extra-live">Ex Live</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#access">Access</a>
-      <a href="about.html">About</a>
+      <span class="mobile-group-label">Home</span>
+      <a class="mobile-sub" href="#lineup">Lineup</a>
+      <a class="mobile-sub" href="#timetable">Timetable</a>
+      <a class="mobile-sub" href="#gallery">Gallery</a>
+      <a class="mobile-sub" href="#access">Access</a>
+      <a class="mobile-sub" href="#notes">Notes</a>
+      <span class="mobile-group-label">About</span>
+      <a class="mobile-sub" href="about.html#message">Message</a>
+      <a class="mobile-sub" href="about.html#concept">Concept</a>
+      <a class="mobile-sub" href="about.html#currency">Currency</a>
+      <a href="extralive.html">Ex Live</a>
       <a href="goods.html">Goods</a>
     </nav>
   </header>
@@ -1889,100 +2029,30 @@
       </div>
     </section><!-- /timetable -->
 
-    <!-- ═══ EXTRA LIVE / 支援ライブ ═══ -->
-    <section id="extra-live" class="extra-live">
-
-      <div class="container">
-
-        <div class="extra-live-header">
-          <span class="eyebrow reveal">やるぜカニ坂！EXTRA LIVE</span>
-          <h2 class="section-heading reveal d1">支援ライブ</h2>
+    <!-- ═══ EX LIVE BANNER ═══ -->
+    <section class="extralive-banner-section">
+      <a href="extralive.html" class="extralive-banner-link">
+        <div class="extralive-banner-inner">
+          <div>
+            <span class="extralive-banner-eyebrow">やるぜカニ坂！EXTRA LIVE</span>
+            <p class="extralive-banner-title">支援ライブ — 全4公演のフライヤーはこちら</p>
+          </div>
+          <span class="extralive-banner-cta">詳細を見る →</span>
         </div>
-        <p class="extra-live-desc reveal d2">
-          歴史あるフリーフェスを続けていくための支援ライブを開催！<br>
-          入場料の一部がカニ坂ロックフェスの運営資金になります。ラインナップはまさにガチンコ！最高の音で騒いでフェスを一緒に盛り上げよう！追加のドネーション（投げ銭）も大歓迎。カモン、カニ坂ラバーズ！
-        </p>
-
-        <div class="flyer-layout">
-
-        <div class="flyer-grid">
-
-          <!-- 1: Chicken Shack フライヤー -->
-          <div class="flyer-card reveal" tabindex="0" data-lb="0"
-               aria-label="フライヤーを拡大表示: 3/29 福生Chicken Shack">
-            <div class="flyer-img-wrap">
-              <img src="images/chickenshack2026.jpg" alt="3/29（日）福生Chicken Shack 支援ライブフライヤー" loading="lazy">
-            </div>
-            <div class="flyer-caption">
-              <span class="flyer-date">3/29（日）</span>
-              <span class="flyer-venue"><a href="https://www.phussa.net/" target="_blank" rel="noopener noreferrer">福生 Chicken Shack</a></span>
-              <span class="flyer-credit">Flyer designed by DAICHI</span>
-            </div>
-          </div>
-
-          <!-- 2: UZU フライヤー実画像 -->
-          <div class="flyer-card reveal d1" tabindex="0" data-lb="1"
-               aria-label="フライヤーを拡大表示: 4/11 福生UZU">
-            <div class="flyer-img-wrap">
-              <img src="images/uzu2026.jpg" alt="4/11（土）福生UZU 支援ライブフライヤー" loading="lazy">
-            </div>
-            <div class="flyer-caption">
-              <span class="flyer-date">4/11（土）</span>
-              <span class="flyer-venue"><a href="https://uzu.jpn.org/" target="_blank" rel="noopener noreferrer">東福生 UZU</a></span>
-              <span class="flyer-credit">Flyer designed by MANE</span>
-            </div>
-          </div>
-
-          <!-- 3: DISCO EDDIE'S フライヤー -->
-          <div class="flyer-card reveal d2" tabindex="0" data-lb="2"
-               aria-label="フライヤーを拡大表示: 4/26 福生DISCO EDDIE'S">
-            <div class="flyer-img-wrap">
-              <img src="images/Eddies2026.jpg" alt="4/26（日）福生DISCO EDDIE'S 支援ライブフライヤー" loading="lazy">
-            </div>
-            <div class="flyer-caption">
-              <span class="flyer-date">4/26（日）</span>
-              <span class="flyer-venue"><a href="https://www.instagram.com/disco_club_eddies/" target="_blank" rel="noopener noreferrer">福生 DISCO EDDIE'S</a></span>
-              <span class="flyer-credit">Flyer designed by Atsushi K</span>
-            </div>
-          </div>
-
-          <!-- 4: THE ROCK フライヤー -->
-          <div class="flyer-card reveal d3" tabindex="0" data-lb="3"
-               aria-label="フライヤーを拡大表示: 5/9 新所沢 THE ROCK">
-            <div class="flyer-img-wrap">
-              <img src="images/therock2026.jpg" alt="5/9（土）新所沢 THE ROCK 支援ライブフライヤー" loading="lazy">
-            </div>
-            <div class="flyer-caption">
-              <span class="flyer-date">5/9（土）</span>
-              <span class="flyer-venue"><a href="https://the-rock-shintoko.com/" target="_blank" rel="noopener noreferrer">新所沢 THE ROCK</a></span>
-            </div>
-          </div>
-
-        </div><!-- /flyer-grid -->
-
-        <!-- まとめフライヤー（右カラム） -->
-        <div class="extra-live-matome reveal">
-          <img src="images/matome2026.jpg" alt="支援ライブ2026 まとめフライヤー"
-               id="matomeFlyer" loading="lazy">
-          <p class="matome-caption">支援ライブ2026 総合フライヤー<span class="flyer-credit" style="display:inline;margin-left:0.8em;">Flyer designed by Atsushi K</span></p>
-        </div>
-
-        </div><!-- /flyer-layout -->
-
-      </div><!-- /container -->
-    </section><!-- /extra-live -->
+      </a>
+    </section><!-- /extralive-banner -->
 
     <!-- ═══ GOODS BANNER ═══ -->
     <section class="goods-banner-section">
-      <a href="goods.html" class="goods-banner-link" aria-label="カニ坂ロックフェスティバル2026 オフィシャルTシャツ先行予約はこちら">
+      <a href="goods.html" class="goods-banner-link" aria-label="カニ坂ロックフェスティバル2026 オフィシャルグッズ">
         <picture>
           <source media="(max-width: 767px)" srcset="images/T-SNS.jpg">
-          <img src="images/official-t.jpg" alt="カニ坂ロックフェスティバル2026 オフィシャルTシャツ" loading="lazy">
+          <img src="images/official-t.jpg" alt="カニ坂ロックフェスティバル2026 オフィシャルグッズ" loading="lazy">
         </picture>
         <div class="goods-banner-overlay">
           <span class="goods-banner-eyebrow">Goods</span>
-          <p class="goods-banner-title">カニ坂ロックフェスティバル2026<br>Official Tシャツ先行予約はこちら</p>
-          <span class="goods-banner-cta">予約フォームへ →</span>
+          <p class="goods-banner-title">カニ坂ロックフェスティバル2026<br>オフィシャルグッズのご案内</p>
+          <span class="goods-banner-cta">詳細を見る →</span>
         </div>
       </a>
     </section><!-- /goods-banner -->
@@ -2256,6 +2326,36 @@
         </div>
       </div>
     </section><!-- /access -->
+
+    <!-- ═══ NOTES ═══ -->
+    <section id="notes" class="notes">
+      <div class="container">
+        <span class="eyebrow reveal">Notes</span>
+        <h2 class="section-heading reveal d1" style="margin-bottom:2.8rem">注意事項</h2>
+        <div class="notes-grid">
+          <div class="notes-block reveal d1">
+            <span class="notes-block-title">会場について</span>
+            <ul>
+              <li>駐車場はありません。迷惑駐車はお断りいたします。</li>
+              <li>かに坂公園近隣道路およびS&amp;Dフィールド福生（市営競技場）は駐車禁止です。</li>
+              <li>会場へは、徒歩 or 自転車でお越しください。（自転車は駐輪場に！）</li>
+              <li>会場では現金が使えません。日本円を「カニー券」に替えてお楽しみください。</li>
+              <li>テント等での宿泊は出来ません。</li>
+              <li>次の人の為にトイレは綺麗に使いましょう。</li>
+            </ul>
+          </div>
+          <div class="notes-block reveal d2">
+            <span class="notes-block-title">ゴミに関するお願い</span>
+            <ul>
+              <li>会場内にゴミ箱はありません。</li>
+              <li>飲食物の持ち込みは禁止ではありませんが、ゴミは各自で持ち帰って下さい。</li>
+              <li>帰宅途中でのポイ捨ても禁止です。特に自販機のゴミ箱とか絶対ダメ！</li>
+              <li>会場内で購入した飲食物の容器は、買ったお店で回収するので楽ですよ♪</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
 
   </main>
 

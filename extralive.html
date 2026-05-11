@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="福生カニ坂ロックフェスティバル2026 支援ライブ。歴史あるフリーフェスを続けていくための支援ライブ全4公演のフライヤーをご覧いただけます。">
+  <meta property="og:title"       content="支援ライブ — 福生カニ坂ロックフェスティバル 2026">
+  <meta property="og:description" content="やるぜカニ坂！EXTRA LIVE 支援ライブ全4公演">
+  <meta property="og:image"       content="images/matome2026.jpg">
+  <title>支援ライブ — 福生カニ坂ロックフェスティバル</title>
+
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="images/logo.png" type="image/png">
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-F64PRL9LPF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-F64PRL9LPF');
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ═══ TOKENS ═══ */
+    :root {
+      --paper:   #F5F5F0;
+      --paper2:  #EEEEE9;
+      --ink:     #424242;
+      --charcoal:#333333;
+      --forest:  #2E7D32;
+      --forest2: #388E3C;
+      --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Inter', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans',
+                   -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    :lang(ja) { font-feature-settings: 'palt' 1; }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: var(--paper); }
+    ::-webkit-scrollbar-thumb { background: var(--forest); }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0; pointer-events: none; z-index: 9999;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      opacity: 0.4;
+    }
+
+    /* ═══ HEADER ═══ */
+    .hdr {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      transition: background 0.35s, box-shadow 0.35s, transform 0.35s var(--ease-expo);
+    }
+    .hdr-inner {
+      display: flex; align-items: center; justify-content: flex-end;
+      padding: 0 1.5rem; height: 60px;
+    }
+    .hdr.scrolled {
+      background: rgba(245,245,240,0.94);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(66,66,66,0.08);
+    }
+    .hdr.hidden { transform: translateY(-100%); }
+    .hdr-nav { display: none; gap: 2.2rem; }
+    .hdr-nav a {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em;
+      text-transform: uppercase; color: rgba(255,255,255,0.82);
+      position: relative; padding-bottom: 2px;
+    }
+    .hdr-nav a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 1px; background: var(--forest);
+      transition: width 0.3s var(--ease-expo);
+    }
+    .hdr-nav a:hover { color: var(--forest); }
+    .hdr-nav a:hover::after { width: 100%; }
+    .hdr.scrolled .hdr-nav a { color: rgba(66,66,66,0.65); }
+    .hdr.scrolled .hdr-nav a:hover { color: var(--forest); }
+    .hdr-ham {
+      display: flex; flex-direction: column; justify-content: center;
+      gap: 5px; width: 28px; height: 28px;
+      background: none; border: none; cursor: pointer; padding: 2px;
+    }
+    .hdr-ham span {
+      display: block; height: 1.5px; background: rgba(255,255,255,0.85);
+      transition: transform 0.3s var(--ease-expo), opacity 0.3s;
+    }
+    .hdr.scrolled .hdr-ham span { background: var(--charcoal); }
+    .hdr-ham.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hdr-ham.open span:nth-child(2) { opacity: 0; }
+    .hdr-ham.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+    .hdr-mobile {
+      display: flex; flex-direction: column;
+      background: rgba(245,245,240,0.97);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.4s var(--ease-expo), padding 0.4s;
+      border-top: 1px solid transparent;
+    }
+    .hdr-mobile.open {
+      max-height: 560px; padding: 0.5rem 0 1rem;
+      border-top-color: rgba(66,66,66,0.08);
+    }
+    .hdr-mobile a {
+      padding: 0.7rem 1.5rem; font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--charcoal);
+    }
+    .hdr-mobile a:hover { color: var(--forest); }
+    @media (min-width: 768px) {
+      .hdr-nav { display: flex; }
+      .hdr-ham { display: none; }
+    }
+
+    /* ═══ DROPDOWN NAV ═══ */
+    .hdr-nav { align-items: center; }
+    .nav-dropdown { position: relative; display: flex; align-items: center; }
+    .nav-dropdown .dropdown-parent {
+      display: flex; align-items: center; gap: 5px;
+      white-space: nowrap;
+    }
+    .nav-caret {
+      display: inline-block;
+      width: 6px; height: 6px;
+      border-right: 1.5px solid currentColor;
+      border-bottom: 1.5px solid currentColor;
+      transform: rotate(45deg) translateY(-2px);
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .nav-dropdown:hover .nav-caret { transform: rotate(-135deg) translateY(2px); }
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 16px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-6px);
+      background: rgba(22,22,22,0.93);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 4px;
+      min-width: 128px;
+      padding: 0.3rem 0;
+      box-shadow: 0 14px 44px rgba(0,0,0,0.42);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 200;
+    }
+    .nav-dropdown:hover .dropdown-menu {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    .dropdown-menu a {
+      display: block;
+      padding: 0.55rem 1.2rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6) !important;
+      text-shadow: none !important;
+      white-space: nowrap;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+    .dropdown-menu a:last-child { border-bottom: none; }
+    .dropdown-menu a::after { display: none !important; }
+    .dropdown-menu a:hover { color: #7BC67E !important; background: rgba(255,255,255,0.04); }
+    .hdr-mobile .mobile-group-label {
+      display: block;
+      padding: 0.5rem 1.5rem 0.15rem;
+      font-size: 0.58rem;
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      color: rgba(66,66,66,0.32);
+      pointer-events: none;
+    }
+    .hdr-mobile a.mobile-sub {
+      padding: 0.55rem 1.5rem 0.55rem 2.4rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: rgba(66,66,66,0.5);
+    }
+    .hdr-mobile a.mobile-sub:hover { color: var(--forest); }
+
+    /* ═══ EYEBROW / HEADING ═══ */
+    .eyebrow {
+      display: block; font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.26em; text-transform: uppercase;
+      color: var(--forest2); margin-bottom: 0.8rem;
+    }
+    .section-heading {
+      font-size: clamp(1.9rem, 4.5vw, 3.2rem);
+      font-weight: 300; color: var(--charcoal);
+      letter-spacing: -0.02em; line-height: 1.2;
+    }
+
+    /* ═══ REVEAL ═══ */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s var(--ease-expo), transform 0.7s var(--ease-expo); }
+    .reveal.visible { opacity: 1; transform: none; }
+    .d1 { transition-delay: 0.08s; }
+    .d2 { transition-delay: 0.16s; }
+    .d3 { transition-delay: 0.24s; }
+    .d4 { transition-delay: 0.32s; }
+
+    /* ═══ PAGE HERO ═══ */
+    .page-hero {
+      position: relative; background: var(--charcoal);
+      padding: 9rem 1.5rem 5rem; text-align: center; overflow: hidden;
+    }
+    .page-hero-bg {
+      position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background-image: url('images/matome2026.jpg');
+      background-position: center center; background-size: cover;
+      opacity: 0.2; z-index: 0;
+    }
+    .page-hero > *:not(.page-hero-bg) { position: relative; z-index: 1; }
+    .page-hero-jp {
+      font-size: clamp(1rem, 2.8vw, 1.5rem);
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 0.12em;
+      margin-bottom: 0.4rem;
+    }
+    .page-hero h1 {
+      font-size: clamp(1.35rem, 5vw, 3.2rem);
+      font-weight: 700;
+      color: rgba(255,255,255,0.92);
+      letter-spacing: 0.1em;
+      line-height: 1.2;
+      font-family: 'Inter', sans-serif;
+      text-transform: uppercase;
+    }
+    .page-hero .hero-sub {
+      margin-top: 1.2rem; font-size: 0.82rem;
+      color: rgba(255,255,255,0.4); letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* ═══ CONTAINER ═══ */
+    .container {
+      max-width: 1280px; margin: 0 auto; padding: 0 1.5rem;
+    }
+    @media (max-width: 767px) { .container { padding: 0 1rem; } }
+
+    /* ═══ EXTRA LIVE SECTION ═══ */
+    .extra-live {
+      background: var(--paper2);
+      padding: 5.5rem 0 6rem;
+      overflow: hidden;
+    }
+    .extra-live-header { margin-bottom: 1rem; }
+    .extra-live-desc {
+      font-size: 0.9rem; line-height: 1.9;
+      color: rgba(66,66,66,0.62);
+      max-width: 54ch; margin-bottom: 2.4rem;
+    }
+
+    /* 左右2カラム */
+    .flyer-layout {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 2.4rem; align-items: center;
+    }
+    @media (max-width: 767px) {
+      .flyer-layout { grid-template-columns: 1fr; }
+      .extra-live { padding: 3.5rem 0 4rem; }
+    }
+
+    /* まとめフライヤー */
+    .extra-live-matome { text-align: center; }
+    .extra-live-matome img {
+      width: 100%; max-width: 100%; border-radius: 6px;
+      box-shadow: 0 8px 48px rgba(0,0,0,0.18); display: block;
+      cursor: zoom-in;
+      transition: transform 0.4s var(--ease-expo), box-shadow 0.4s ease;
+    }
+    .extra-live-matome img:hover {
+      transform: scale(1.03);
+      box-shadow: 0 16px 64px rgba(0,0,0,0.25);
+    }
+    .matome-caption {
+      margin-top: 0.8rem; font-size: 0.8rem;
+      color: rgba(66,66,66,0.55); letter-spacing: 0.05em;
+    }
+
+    /* フライヤーグリッド */
+    .flyer-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem;
+    }
+    @media (max-width: 767px) { .flyer-grid { gap: 1rem; } }
+
+    .flyer-card { cursor: pointer; position: relative; overflow: hidden; }
+    .flyer-card:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
+    .flyer-img-wrap {
+      position: relative; aspect-ratio: 3 / 4;
+      overflow: hidden; background: #e4e4de;
+      border: 1px dashed rgba(66,66,66,0.22);
+    }
+    .flyer-img-wrap img {
+      width: 100%; height: 100%; display: block;
+      object-fit: contain; background: #d8d8d2;
+      transition: transform 0.7s var(--ease-expo);
+    }
+    .flyer-card:hover .flyer-img-wrap img { transform: scale(1.04); }
+    .flyer-img-wrap::after {
+      content: '⊕'; position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%) scale(0.6);
+      font-size: 2rem; color: white;
+      background: rgba(0,0,0,0.45);
+      width: 48px; height: 48px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      pointer-events: none; line-height: 48px; text-align: center;
+    }
+    .flyer-card:hover .flyer-img-wrap::after {
+      opacity: 1; transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* Caption */
+    .flyer-caption { padding: 0.9rem 0 0.2rem; }
+    .flyer-date {
+      font-size: 0.88rem; font-weight: 600; color: var(--charcoal);
+      display: block; margin-bottom: 0.15rem; letter-spacing: 0.02em;
+    }
+    .flyer-venue { font-size: 0.76rem; color: rgba(66,66,66,0.55); letter-spacing: 0.04em; }
+    .flyer-venue a {
+      color: inherit; text-decoration: underline;
+      text-decoration-color: rgba(66,66,66,0.22); text-underline-offset: 2px;
+      transition: color 0.2s, text-decoration-color 0.2s;
+    }
+    .flyer-venue a:hover { color: var(--forest); text-decoration-color: var(--forest); }
+    .flyer-credit {
+      display: block; font-size: 0.68rem;
+      color: rgba(66,66,66,0.38); letter-spacing: 0.06em; margin-top: 0.25rem;
+    }
+
+    /* ═══ LIGHTBOX ═══ */
+    .lb-overlay {
+      position: fixed; inset: 0; z-index: 9000;
+      background: rgba(10,10,10,0.72);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.32s ease;
+    }
+    .lb-overlay.open { opacity: 1; pointer-events: all; }
+    .lb-stage {
+      position: relative; max-width: min(92vw, 520px);
+      max-height: 90vh; display: flex; flex-direction: column; align-items: center;
+    }
+    .lb-img-wrap {
+      width: 100%; overflow: hidden;
+      background: #1a1a1a; border: 1px solid rgba(255,255,255,0.08);
+    }
+    .lb-img-wrap .flyer-img-wrap {
+      aspect-ratio: auto !important; height: auto !important;
+      max-height: 76vh; background: #d8d8d2; border: none;
+    }
+    .lb-img-wrap .flyer-img-wrap img {
+      width: 100%; height: auto !important; max-height: 76vh;
+      object-fit: contain !important; background: #fff;
+    }
+    .lb-info {
+      width: 100%; padding: 0.9rem 0 0;
+      display: flex; justify-content: space-between; align-items: baseline;
+    }
+    .lb-title { font-size: 0.85rem; font-weight: 500; color: rgba(255,255,255,0.82); letter-spacing: 0.04em; }
+    .lb-counter { font-size: 0.62rem; letter-spacing: 0.28em; color: rgba(255,255,255,0.34); text-transform: uppercase; }
+    .lb-close {
+      position: absolute; top: -2.6rem; right: 0;
+      background: none; border: none; cursor: pointer;
+      color: rgba(255,255,255,0.55); font-size: 1.4rem; line-height: 1;
+      padding: 0.3rem 0.5rem; transition: color 0.2s;
+    }
+    .lb-close:hover { color: white; }
+    .lb-prev, .lb-next {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
+      color: white; width: 36px; height: 36px; border-radius: 50%;
+      cursor: pointer; font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+    }
+    .lb-prev:hover, .lb-next:hover { background: rgba(255,255,255,0.2); }
+    .lb-prev { right: calc(100% + 0.8rem); }
+    .lb-next { left:  calc(100% + 0.8rem); }
+    @media (max-width: 767px) {
+      .lb-prev, .lb-next { display: none; }
+      .lb-stage { max-width: 88vw; }
+    }
+
+    /* ═══ SNS BAR ═══ */
+    .sns-bar {
+      background: var(--paper2); border-top: 1px solid rgba(66,66,66,0.08);
+      padding: 2.5rem 1.5rem;
+      display: flex; flex-direction: column; align-items: center; gap: 1.2rem;
+    }
+    .sns-bar-label {
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.22em;
+      text-transform: uppercase; color: rgba(66,66,66,0.38);
+    }
+    .sns-links { display: flex; gap: 2rem; }
+    .sns-link {
+      display: flex; flex-direction: column; align-items: center; gap: 0.35rem;
+      color: rgba(66,66,66,0.6); transition: color 0.2s;
+    }
+    .sns-link:hover { color: var(--forest); }
+    .sns-link svg {
+      width: 20px; height: 20px; fill: none; stroke: currentColor;
+      stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .sns-link span { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+
+    /* ═══ FOOTER ═══ */
+    .site-footer {
+      background: var(--charcoal); color: rgba(255,255,255,0.35);
+      text-align: center; padding: 2rem 1.5rem;
+      font-size: 0.7rem; letter-spacing: 0.12em;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ HEADER ═══ -->
+  <header class="hdr" id="hdr">
+    <div class="hdr-inner">
+      <nav class="hdr-nav">
+        <div class="nav-dropdown">
+          <a href="index.html" class="dropdown-parent">Home <i class="nav-caret"></i></a>
+          <div class="dropdown-menu">
+            <a href="index.html#lineup">Lineup</a>
+            <a href="index.html#timetable">Timetable</a>
+            <a href="index.html#gallery">Gallery</a>
+            <a href="index.html#access">Access</a>
+            <a href="index.html#notes">Notes</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <a href="about.html" class="dropdown-parent">About <i class="nav-caret"></i></a>
+          <div class="dropdown-menu">
+            <a href="about.html#message">Message</a>
+            <a href="about.html#concept">Concept</a>
+            <a href="about.html#currency">Currency</a>
+          </div>
+        </div>
+        <a href="extralive.html" style="color:var(--forest2)">Ex Live</a>
+        <a href="goods.html">Goods</a>
+      </nav>
+      <button class="hdr-ham" id="hdrHam" aria-label="メニューを開く">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="hdr-mobile" id="hdrMobile">
+      <span class="mobile-group-label">Home</span>
+      <a class="mobile-sub" href="index.html#lineup">Lineup</a>
+      <a class="mobile-sub" href="index.html#timetable">Timetable</a>
+      <a class="mobile-sub" href="index.html#gallery">Gallery</a>
+      <a class="mobile-sub" href="index.html#access">Access</a>
+      <a class="mobile-sub" href="index.html#notes">Notes</a>
+      <span class="mobile-group-label">About</span>
+      <a class="mobile-sub" href="about.html#message">Message</a>
+      <a class="mobile-sub" href="about.html#concept">Concept</a>
+      <a class="mobile-sub" href="about.html#currency">Currency</a>
+      <a href="extralive.html">Ex Live</a>
+      <a href="goods.html">Goods</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ═══ PAGE HERO ═══ -->
+    <div class="page-hero">
+      <div class="page-hero-bg"></div>
+      <p class="page-hero-jp">やるぜカニ坂！</p>
+      <h1>EXTRA LIVE</h1>
+      <p class="hero-sub">全4公演 — 終了</p>
+    </div>
+
+    <!-- ═══ EXTRA LIVE ═══ -->
+    <section class="extra-live">
+      <div class="container">
+
+        <div class="extra-live-header">
+          <span class="eyebrow reveal">やるぜカニ坂！EXTRA LIVE</span>
+          <h2 class="section-heading reveal d1">支援ライブ</h2>
+        </div>
+        <p class="extra-live-desc reveal d2">
+          歴史あるフリーフェスを続けていくための支援ライブを開催！<br>
+          入場料の一部がカニ坂ロックフェスの運営資金になります。ラインナップはまさにガチンコ！最高の音で騒いでフェスを一緒に盛り上げよう！追加のドネーション（投げ銭）も大歓迎。カモン、カニ坂ラバーズ！
+        </p>
+
+        <div class="flyer-layout">
+
+          <div class="flyer-grid">
+
+            <!-- 1: Chicken Shack -->
+            <div class="flyer-card reveal" tabindex="0" data-lb="0"
+                 aria-label="フライヤーを拡大表示: 3/29 福生Chicken Shack">
+              <div class="flyer-img-wrap">
+                <img src="images/chickenshack2026.jpg" alt="3/29（日）福生Chicken Shack 支援ライブフライヤー" loading="lazy">
+              </div>
+              <div class="flyer-caption">
+                <span class="flyer-date">3/29（日）</span>
+                <span class="flyer-venue"><a href="https://www.phussa.net/" target="_blank" rel="noopener noreferrer">福生 Chicken Shack</a></span>
+                <span class="flyer-credit">Flyer designed by DAICHI</span>
+              </div>
+            </div>
+
+            <!-- 2: UZU -->
+            <div class="flyer-card reveal d1" tabindex="0" data-lb="1"
+                 aria-label="フライヤーを拡大表示: 4/11 福生UZU">
+              <div class="flyer-img-wrap">
+                <img src="images/uzu2026.jpg" alt="4/11（土）福生UZU 支援ライブフライヤー" loading="lazy">
+              </div>
+              <div class="flyer-caption">
+                <span class="flyer-date">4/11（土）</span>
+                <span class="flyer-venue"><a href="https://uzu.jpn.org/" target="_blank" rel="noopener noreferrer">東福生 UZU</a></span>
+                <span class="flyer-credit">Flyer designed by MANE</span>
+              </div>
+            </div>
+
+            <!-- 3: DISCO EDDIE'S -->
+            <div class="flyer-card reveal d2" tabindex="0" data-lb="2"
+                 aria-label="フライヤーを拡大表示: 4/26 福生DISCO EDDIE'S">
+              <div class="flyer-img-wrap">
+                <img src="images/Eddies2026.jpg" alt="4/26（日）福生DISCO EDDIE'S 支援ライブフライヤー" loading="lazy">
+              </div>
+              <div class="flyer-caption">
+                <span class="flyer-date">4/26（日）</span>
+                <span class="flyer-venue"><a href="https://www.instagram.com/disco_club_eddies/" target="_blank" rel="noopener noreferrer">福生 DISCO EDDIE'S</a></span>
+                <span class="flyer-credit">Flyer designed by Atsushi K</span>
+              </div>
+            </div>
+
+            <!-- 4: THE ROCK -->
+            <div class="flyer-card reveal d3" tabindex="0" data-lb="3"
+                 aria-label="フライヤーを拡大表示: 5/9 新所沢 THE ROCK">
+              <div class="flyer-img-wrap">
+                <img src="images/therock2026.jpg" alt="5/9（土）新所沢 THE ROCK 支援ライブフライヤー" loading="lazy">
+              </div>
+              <div class="flyer-caption">
+                <span class="flyer-date">5/9（土）</span>
+                <span class="flyer-venue"><a href="https://the-rock-shintoko.com/" target="_blank" rel="noopener noreferrer">新所沢 THE ROCK</a></span>
+              </div>
+            </div>
+
+          </div><!-- /flyer-grid -->
+
+          <!-- まとめフライヤー -->
+          <div class="extra-live-matome reveal">
+            <img src="images/matome2026.jpg" alt="支援ライブ2026 まとめフライヤー"
+                 id="matomeFlyer" loading="lazy">
+            <p class="matome-caption">支援ライブ2026 総合フライヤー<span class="flyer-credit" style="display:inline;margin-left:0.8em;">Flyer designed by Atsushi K</span></p>
+          </div>
+
+        </div><!-- /flyer-layout -->
+
+      </div><!-- /container -->
+    </section>
+
+  </main>
+
+  <!-- ── LIGHTBOX OVERLAY ── -->
+  <div class="lb-overlay" id="lbOverlay" role="dialog" aria-modal="true" aria-label="フライヤー拡大表示">
+    <div class="lb-stage">
+      <button class="lb-close" id="lbClose" aria-label="閉じる">✕</button>
+      <button class="lb-prev"  id="lbPrev"  aria-label="前へ">&#8592;</button>
+      <button class="lb-next"  id="lbNext"  aria-label="次へ">&#8594;</button>
+      <div class="lb-img-wrap" id="lbImgWrap"></div>
+      <div class="lb-info">
+        <span class="lb-title"  id="lbTitle"></span>
+        <span class="lb-counter" id="lbCounter"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SNS BAR -->
+  <div class="sns-bar">
+    <p class="sns-bar-label">Follow Us</p>
+    <div class="sns-links">
+      <a href="https://www.facebook.com/KanizakaRockFestival" target="_blank" rel="noopener noreferrer" class="sns-link" aria-label="Facebook">
+        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        <span>Facebook</span>
+      </a>
+      <a href="https://www.instagram.com/fussakanizaka/" target="_blank" rel="noopener noreferrer" class="sns-link" aria-label="Instagram">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" style="fill:var(--charcoal)"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="var(--charcoal)" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Instagram</span>
+      </a>
+      <a href="https://www.threads.com/@fussakanizaka" target="_blank" rel="noopener noreferrer" class="sns-link" aria-label="Threads">
+        <svg viewBox="0 0 24 24"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.5 12.068c0-3.516.85-6.371 2.495-8.424C5.845 1.34 8.6.16 12.18.136h.014c2.733.02 5.036.738 6.845 2.135 1.712 1.32 2.89 3.188 3.503 5.552l-2.184.533c-.469-1.865-1.377-3.355-2.701-4.428-1.368-1.106-3.17-1.67-5.465-1.685-2.803.019-5.027.924-6.613 2.69C4.035 6.69 3.17 9.123 3.17 12.068c0 2.948.865 5.38 2.412 7.14 1.587 1.766 3.81 2.671 6.613 2.69 2.52.016 4.363-.669 5.474-2.037.992-1.22 1.538-3.064 1.538-5.261v-.33h-6.997v-2.02h9.23v2.02c0 2.866-.738 5.24-2.137 6.869C17.82 23.1 15.408 24 12.186 24Zm3.677-12.74c-.208-2.198-1.703-3.508-4.02-3.5-1.34.004-2.451.46-3.21 1.319-.758.857-1.13 2.084-1.104 3.645.026 1.553.432 2.768 1.208 3.611.758.823 1.866 1.241 3.293 1.241.027 0 .054 0 .08-.001 1.424-.018 2.487-.418 3.162-1.188.604-.69.943-1.69 1.008-2.974h-4.553v-2.032h5.136v-.121Z"/></svg>
+        <span>Threads</span>
+      </a>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>© 2026 福生カニ坂ロックフェスティバル</p>
+  </footer>
+
+  <script>
+  (function () {
+    'use strict';
+    var rafPending = false;
+
+    /* ── HEADER ── */
+    var hdr = document.getElementById('hdr');
+    var lastScrollY = 0, hdrVisible = true;
+    function updateHeader() {
+      var y = window.scrollY;
+      if (y > 60)  hdr.classList.add('scrolled'); else hdr.classList.remove('scrolled');
+      if (y > lastScrollY + 6 && hdrVisible && y > 120) { hdr.classList.add('hidden'); hdrVisible = false; }
+      else if (y < lastScrollY - 6 && !hdrVisible)      { hdr.classList.remove('hidden'); hdrVisible = true; }
+      lastScrollY = y;
+    }
+
+    /* ── HAMBURGER ── */
+    var ham = document.getElementById('hdrHam');
+    var mob = document.getElementById('hdrMobile');
+    ham.addEventListener('click', function () {
+      var open = mob.classList.toggle('open');
+      ham.classList.toggle('open', open);
+      ham.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+    });
+    mob.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { mob.classList.remove('open'); ham.classList.remove('open'); });
+    });
+
+    window.addEventListener('scroll', function () {
+      if (!rafPending) { rafPending = true; requestAnimationFrame(function () { updateHeader(); rafPending = false; }); }
+    }, { passive: true });
+    updateHeader();
+
+    /* ── SCROLL REVEAL ── */
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+    /* ── LIGHTBOX ── */
+    (function () {
+      var overlay  = document.getElementById('lbOverlay');
+      var imgWrap  = document.getElementById('lbImgWrap');
+      var titleEl  = document.getElementById('lbTitle');
+      var counter  = document.getElementById('lbCounter');
+      var btnClose = document.getElementById('lbClose');
+      var btnPrev  = document.getElementById('lbPrev');
+      var btnNext  = document.getElementById('lbNext');
+      if (!overlay) return;
+
+      var allCards = Array.from(document.querySelectorAll('.flyer-card'));
+      var lbCards  = allCards.filter(function (c) { return 'lb' in c.dataset; });
+      var matomeEl = document.getElementById('matomeFlyer');
+      var MATOME_IDX = lbCards.length;
+      var totalSlides = lbCards.length + (matomeEl ? 1 : 0);
+      var cur = 0;
+
+      function getInfo(idx) {
+        if (matomeEl && idx === MATOME_IDX) return '支援ライブ2026 総合フライヤー';
+        var card = lbCards[idx];
+        var d = card.querySelector('.flyer-date');
+        var v = card.querySelector('.flyer-venue');
+        return (d ? d.textContent : '') + (v ? '  ' + v.textContent : '');
+      }
+
+      function loadSlide(idx) {
+        cur = ((idx % totalSlides) + totalSlides) % totalSlides;
+        imgWrap.innerHTML = '';
+        if (matomeEl && cur === MATOME_IDX) {
+          var img = document.createElement('img');
+          img.src = matomeEl.src; img.alt = matomeEl.alt;
+          img.style.cssText = 'max-width:100%;max-height:80vh;object-fit:contain;display:block;margin:0 auto;border-radius:4px;';
+          imgWrap.appendChild(img);
+        } else {
+          var srcWrap = lbCards[cur].querySelector('.flyer-img-wrap');
+          if (srcWrap) imgWrap.appendChild(srcWrap.cloneNode(true));
+        }
+        titleEl.textContent = getInfo(cur);
+        counter.textContent = (cur + 1) + ' / ' + totalSlides;
+      }
+
+      function open(lbVal) {
+        var pos = lbVal === 'matome' ? MATOME_IDX : lbCards.findIndex(function (c) { return parseInt(c.dataset.lb, 10) === lbVal; });
+        if (pos < 0) return;
+        loadSlide(pos);
+        overlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        btnClose.focus();
+      }
+
+      function close() {
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      if (matomeEl) { matomeEl.addEventListener('click', function () { open('matome'); }); }
+
+      document.querySelectorAll('.flyer-venue a').forEach(function (a) {
+        a.addEventListener('click', function (e) { e.stopPropagation(); });
+      });
+
+      allCards.forEach(function (card) {
+        var lb = parseInt(card.dataset.lb, 10);
+        if (isNaN(lb)) return;
+        card.addEventListener('click', function () { open(lb); });
+        card.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(lb); } });
+      });
+
+      btnClose.addEventListener('click', close);
+      btnPrev.addEventListener('click', function () { loadSlide(cur - 1); });
+      btnNext.addEventListener('click', function () { loadSlide(cur + 1); });
+      overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+      document.addEventListener('keydown', function (e) {
+        if (!overlay.classList.contains('open')) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'ArrowLeft')  loadSlide(cur - 1);
+        if (e.key === 'ArrowRight') loadSlide(cur + 1);
+      });
+
+      var lbTouchX = null;
+      overlay.addEventListener('touchstart', function (e) { lbTouchX = e.changedTouches[0].clientX; }, { passive: true });
+      overlay.addEventListener('touchend', function (e) {
+        if (lbTouchX === null) return;
+        var dx = e.changedTouches[0].clientX - lbTouchX; lbTouchX = null;
+        if (Math.abs(dx) < 40) return;
+        if (dx < 0) loadSlide(cur + 1); else loadSlide(cur - 1);
+      }, { passive: true });
+    }());
+
+  }());
+  </script>
+
+</body>
+</html>

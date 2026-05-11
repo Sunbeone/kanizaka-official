@@ -126,7 +126,7 @@
       border-top: 1px solid transparent;
     }
     .hdr-mobile.open {
-      max-height: 400px; padding: 0.5rem 0 1rem;
+      max-height: 560px; padding: 0.5rem 0 1rem;
       border-top-color: rgba(66,66,66,0.08);
     }
     .hdr-mobile a {
@@ -139,6 +139,79 @@
       .hdr-nav  { display: flex; }
       .hdr-ham  { display: none; }
     }
+
+    /* ═══ DROPDOWN NAV ═══ */
+    .hdr-nav { align-items: center; }
+    .nav-dropdown { position: relative; display: flex; align-items: center; }
+    .nav-dropdown .dropdown-parent {
+      display: flex; align-items: center; gap: 5px;
+      white-space: nowrap;
+    }
+    .nav-caret {
+      display: inline-block;
+      width: 6px; height: 6px;
+      border-right: 1.5px solid currentColor;
+      border-bottom: 1.5px solid currentColor;
+      transform: rotate(45deg) translateY(-2px);
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .nav-dropdown:hover .nav-caret { transform: rotate(-135deg) translateY(2px); }
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 16px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-6px);
+      background: rgba(22,22,22,0.93);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 4px;
+      min-width: 128px;
+      padding: 0.3rem 0;
+      box-shadow: 0 14px 44px rgba(0,0,0,0.42);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 200;
+    }
+    .nav-dropdown:hover .dropdown-menu {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    .dropdown-menu a {
+      display: block;
+      padding: 0.55rem 1.2rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6) !important;
+      text-shadow: none !important;
+      white-space: nowrap;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+    .dropdown-menu a:last-child { border-bottom: none; }
+    .dropdown-menu a::after { display: none !important; }
+    .dropdown-menu a:hover { color: #7BC67E !important; background: rgba(255,255,255,0.04); }
+    .hdr-mobile .mobile-group-label {
+      display: block;
+      padding: 0.5rem 1.5rem 0.15rem;
+      font-size: 0.58rem;
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      color: rgba(66,66,66,0.32);
+      pointer-events: none;
+    }
+    .hdr-mobile a.mobile-sub {
+      padding: 0.55rem 1.5rem 0.55rem 2.4rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: rgba(66,66,66,0.5);
+    }
+    .hdr-mobile a.mobile-sub:hover { color: var(--forest); }
 
     /* ═══ PAGE HERO ═══ */
     .page-hero {
@@ -163,16 +236,13 @@
       color: var(--forest2); margin-bottom: 0.8rem;
     }
     .page-hero h1 {
-      font-family: 'Noto Serif JP', serif;
       font-size: clamp(1.4rem, 4vw, 2.6rem);
-      font-weight: 700; color: rgba(255,255,255,0.9);
-      letter-spacing: 0.04em; line-height: 1.4;
-    }
-    .page-hero .hero-sub {
-      margin-top: 0.9rem;
-      font-size: 0.82rem;
-      color: rgba(255,255,255,0.52);
-      letter-spacing: 0.08em;
+      font-weight: 700;
+      color: rgba(255,255,255,0.9);
+      letter-spacing: 0.12em;
+      line-height: 1.2;
+      font-family: 'Inter', sans-serif;
+      text-transform: uppercase;
     }
 
     /* ═══ GOODS SECTION ═══ */
@@ -356,6 +426,100 @@
       border: none;
     }
 
+    /* ═══ OTHER GOODS ═══ */
+    .other-goods {
+      background: var(--paper2);
+      padding: 4.5rem 1.5rem 5rem;
+      border-top: 1px solid rgba(66,66,66,0.08);
+    }
+    .other-goods-inner {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .other-goods-heading {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      font-weight: 700; color: var(--charcoal);
+      letter-spacing: 0.02em; margin-bottom: 2.5rem;
+    }
+    .product-list {
+      display: flex; flex-direction: column; gap: 2.5rem;
+    }
+    .product-card {
+      background: var(--paper);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+    .product-card-body {
+      padding: 1.5rem;
+    }
+    .product-name {
+      font-size: 1rem; font-weight: 700;
+      color: var(--charcoal); margin-bottom: 0.4rem;
+    }
+    .product-sub {
+      font-size: 0.8rem; color: rgba(66,66,66,0.55);
+      margin-bottom: 0.8rem; line-height: 1.6;
+    }
+    .product-price-tag {
+      display: inline-block;
+      font-size: 0.82rem; font-weight: 700;
+      color: var(--forest);
+      background: #f0fdf4;
+      border: 1px solid var(--forest);
+      border-radius: 2px;
+      padding: 0.25rem 0.7rem;
+    }
+    .product-img-row {
+      display: flex; gap: 1rem;
+      padding: 1.5rem 1.5rem 0;
+    }
+    .product-img-row .product-img-wrap {
+      flex: 1;
+    }
+    .product-img-wrap {
+      background: #e4e4de;
+      border-radius: 4px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .product-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+    }
+    .product-img-label {
+      font-size: 0.68rem; color: rgba(66,66,66,0.5);
+      text-align: center; margin-top: 0.4rem;
+      letter-spacing: 0.06em;
+    }
+    .yt-wrap {
+      margin-top: 1.5rem;
+      border-top: 1px solid rgba(66,66,66,0.08);
+      padding-top: 1.2rem;
+    }
+    .yt-label {
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: rgba(66,66,66,0.45); margin-bottom: 0.8rem;
+    }
+    .yt-frame {
+      position: relative; width: 100%; padding-top: 56.25%; /* 16:9 */
+      border-radius: 4px; overflow: hidden;
+      background: #000;
+    }
+    .yt-frame iframe {
+      position: absolute; top: 0; left: 0;
+      width: 100% !important; height: 100% !important;
+      border: none;
+    }
+
+    .product-img-placeholder {
+      font-size: 0.65rem; color: rgba(66,66,66,0.35);
+      letter-spacing: 0.08em; text-align: center; padding: 1rem;
+    }
+
     /* ═══ SNS BAR ═══ */
     .sns-bar {
       background: var(--paper2);
@@ -400,8 +564,25 @@
   <header class="hdr" id="hdr">
     <div class="hdr-inner">
       <nav class="hdr-nav">
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
+        <div class="nav-dropdown">
+          <a href="index.html" class="dropdown-parent">Home <i class="nav-caret"></i></a>
+          <div class="dropdown-menu">
+            <a href="index.html#lineup">Lineup</a>
+            <a href="index.html#timetable">Timetable</a>
+            <a href="index.html#gallery">Gallery</a>
+            <a href="index.html#access">Access</a>
+            <a href="index.html#notes">Notes</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <a href="about.html" class="dropdown-parent">About <i class="nav-caret"></i></a>
+          <div class="dropdown-menu">
+            <a href="about.html#message">Message</a>
+            <a href="about.html#concept">Concept</a>
+            <a href="about.html#currency">Currency</a>
+          </div>
+        </div>
+        <a href="extralive.html">Ex Live</a>
         <a href="goods.html" style="color:var(--forest2)">Goods</a>
       </nav>
       <button class="hdr-ham" id="hdrHam" aria-label="メニューを開く">
@@ -409,8 +590,17 @@
       </button>
     </div>
     <nav class="hdr-mobile" id="hdrMobile">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
+      <span class="mobile-group-label">Home</span>
+      <a class="mobile-sub" href="index.html#lineup">Lineup</a>
+      <a class="mobile-sub" href="index.html#timetable">Timetable</a>
+      <a class="mobile-sub" href="index.html#gallery">Gallery</a>
+      <a class="mobile-sub" href="index.html#access">Access</a>
+      <a class="mobile-sub" href="index.html#notes">Notes</a>
+      <span class="mobile-group-label">About</span>
+      <a class="mobile-sub" href="about.html#message">Message</a>
+      <a class="mobile-sub" href="about.html#concept">Concept</a>
+      <a class="mobile-sub" href="about.html#currency">Currency</a>
+      <a href="extralive.html">Ex Live</a>
       <a href="goods.html">Goods</a>
     </nav>
   </header>
@@ -420,9 +610,7 @@
     <!-- ═══ PAGE HERO ═══ -->
     <div class="page-hero">
       <div class="page-hero-bg"></div>
-      <span class="eyebrow">Goods</span>
-      <h1>オフィシャルTシャツ</h1>
-      <p class="hero-sub">当日会場にて数量限定販売</p>
+      <h1>GOODS</h1>
     </div>
 
     <!-- ═══ GOODS SECTION ═══ -->
@@ -442,7 +630,7 @@
           </div>
           <div class="price-row price-door">
             <div class="price-badge">当日販売</div>
-            <div class="price-amount">¥3,000<span class="price-note"> ※数量限定</span></div>
+            <div class="price-amount">¥3,000</div>
           </div>
         </div>
 
@@ -450,7 +638,7 @@
           <span class="closed-icon">✕</span>
           <div>
             <p class="closed-title">先行予約受付を締め切りました</p>
-            <p class="closed-body">当日会場にて数量限定で販売いたします。お早めにお求めください。</p>
+            <p class="closed-body">当日会場にて販売いたします。お早めにお求めください。</p>
           </div>
         </div>
 
@@ -466,6 +654,53 @@
 
       </div>
     </section>
+
+    <!-- ═══ OTHER GOODS ═══ -->
+    <section class="other-goods">
+      <div class="other-goods-inner">
+
+        <span class="eyebrow" style="margin-bottom:0.5rem;">Other Goods</span>
+        <h2 class="other-goods-heading">その他のグッズ</h2>
+
+        <div class="product-list">
+
+          <!-- 手拭い -->
+          <div class="product-card">
+            <div class="product-img-wrap" style="aspect-ratio:3/1;border-radius:4px 4px 0 0;">
+              <img src="images/tenugui.jpg" alt="カニ坂ロックフェスティバル2026 オフィシャル手拭い" loading="lazy">
+            </div>
+            <div class="product-card-body">
+              <p class="product-name">手拭い</p>
+              <p class="product-sub">カニ坂ロックフェスティバル2026 オフィシャル手拭い</p>
+              <span class="product-price-tag">価格未定</span>
+            </div>
+          </div>
+
+          <!-- アイロン圧着フィルム -->
+          <div class="product-card">
+            <div style="border-radius:4px 4px 0 0;overflow:hidden;background:#e4e4de;">
+              <img src="images/acchaku.jpg" alt="アイロン圧着フィルム" loading="lazy" style="width:100%;height:auto;display:block;">
+            </div>
+            <div class="product-card-body">
+              <p class="product-name">アイロン圧着フィルム</p>
+              <p class="product-sub">
+                当日会場にてお好きなアイテムにその場で圧着できます。丸ロゴ・横ロゴの2種類からお選びください。<br>
+                フィルムのみ持ち帰りも可能です。ご自宅でのアイロン圧着方法は下記の動画をご参照ください。
+              </p>
+              <span class="product-price-tag">価格未定</span>
+
+              <div class="yt-wrap">
+                <p class="yt-label">アイロン圧着 やり方ガイド</p>
+                <div class="yt-frame">
+                  <iframe width="560" height="315" src="https://www.youtube.com/embed/V0fpJbq1ynA?si=hjOwuwToETaLnU24" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /product-list -->
+      </div>
+    </section><!-- /other-goods -->
 
   </main>
 
