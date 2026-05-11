@@ -248,18 +248,11 @@
     /* ═══ GOODS SECTION ═══ */
     .goods-section {
       background: var(--paper);
-      padding: 4rem 1.5rem 3rem;
+      padding: 4rem 1.5rem 5rem;
     }
     .goods-inner {
       max-width: 700px;
       margin: 0 auto;
-    }
-    .goods-intro {
-      font-size: 0.9rem;
-      line-height: 2.0;
-      color: rgba(66,66,66,0.7);
-      margin-bottom: 2.5rem;
-      text-align: center;
     }
     .goods-t-image {
       width: 100%;
@@ -427,21 +420,6 @@
     }
 
     /* ═══ OTHER GOODS ═══ */
-    .other-goods {
-      background: var(--paper2);
-      padding: 4.5rem 1.5rem 5rem;
-      border-top: 1px solid rgba(66,66,66,0.08);
-    }
-    .other-goods-inner {
-      max-width: 700px;
-      margin: 0 auto;
-    }
-    .other-goods-heading {
-      font-family: 'Noto Serif JP', serif;
-      font-size: clamp(1.2rem, 3vw, 1.8rem);
-      font-weight: 700; color: var(--charcoal);
-      letter-spacing: 0.02em; margin-bottom: 2.5rem;
-    }
     .product-list {
       display: flex; flex-direction: column; gap: 2.5rem;
     }
@@ -470,6 +448,50 @@
       border: 1px solid var(--forest);
       border-radius: 2px;
       padding: 0.25rem 0.7rem;
+    }
+    /* アイロン熱転写シート（DTF） バリアント */
+    .acchaku-variants {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-bottom: 1.4rem;
+    }
+    .acchaku-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      padding: 0.65rem 0.9rem;
+      background: var(--paper2);
+      border-radius: 4px;
+      border-left: 3px solid var(--forest);
+    }
+    .acchaku-label {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .acchaku-type {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .acchaku-badge {
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #fff;
+      background: var(--forest2);
+      border-radius: 2px;
+      padding: 0.1rem 0.4rem;
+    }
+    .acchaku-spec {
+      font-size: 0.72rem;
+      color: rgba(66,66,66,0.5);
+      letter-spacing: 0.04em;
     }
     .product-img-row {
       display: flex; gap: 1rem;
@@ -613,56 +635,52 @@
       <h1>GOODS</h1>
     </div>
 
-    <!-- ═══ GOODS SECTION ═══ -->
+    <!-- ═══ GOODS ═══ -->
     <section class="goods-section">
       <div class="goods-inner">
 
-        <p class="goods-intro">
-          カニ坂ロックフェスティバル2026 オフィシャルTシャツです。
-        </p>
-
-        <img src="images/TshirtsSample.jpg" alt="カニ坂ロックフェスティバル2026 オフィシャルTシャツ" class="goods-t-sample" loading="lazy">
-
-        <div class="price-table">
-          <div class="price-row price-preorder price-ended">
-            <div class="price-badge">先行予約 <span class="ended-tag">受付終了</span></div>
-            <div class="price-amount price-amount-ended">¥2,500<span class="price-off"> （500円OFF）</span></div>
-          </div>
-          <div class="price-row price-door">
-            <div class="price-badge">当日販売</div>
-            <div class="price-amount">¥3,000</div>
-          </div>
-        </div>
-
-        <div class="closed-notice">
-          <span class="closed-icon">✕</span>
-          <div>
-            <p class="closed-title">先行予約受付を締め切りました</p>
-            <p class="closed-body">当日会場にて販売いたします。お早めにお求めください。</p>
-          </div>
-        </div>
-
-        <div class="pickup-notice">
-          <p class="pickup-title">📦 ご予約の方へ — 受け取り方法</p>
-          <ul class="pickup-list">
-            <li><span class="pickup-label">本祭日程</span>2026年5月23日（土）・24日（日）@ 福生かに坂公園</li>
-            <li><span class="pickup-label">受取場所</span>本祭当日、会場内「本部テント」にてお受け取りください</li>
-            <li><span class="pickup-label">お支払い</span>現金または カニー券 がご利用いただけます</li>
-            <li><span class="pickup-label">受取方法</span>ご予約時に登録されたお名前をスタッフにお伝えください</li>
-          </ul>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ═══ OTHER GOODS ═══ -->
-    <section class="other-goods">
-      <div class="other-goods-inner">
-
-        <span class="eyebrow" style="margin-bottom:0.5rem;">Other Goods</span>
-        <h2 class="other-goods-heading">その他のグッズ</h2>
-
         <div class="product-list">
+
+          <!-- オフィシャルTシャツ -->
+          <div class="product-card">
+            <div style="border-radius:4px 4px 0 0;overflow:hidden;background:#e4e4de;">
+              <img src="images/TshirtsSample.jpg" alt="カニ坂ロックフェスティバル2026 オフィシャルTシャツ" loading="lazy" style="width:100%;height:auto;display:block;">
+            </div>
+            <div class="product-card-body">
+              <p class="product-name">オフィシャルTシャツ</p>
+              <p class="product-sub">カニ坂ロックフェスティバル2026 オフィシャルTシャツです。</p>
+
+              <div class="price-table">
+                <div class="price-row price-preorder price-ended">
+                  <div class="price-badge">先行予約 <span class="ended-tag">受付終了</span></div>
+                  <div class="price-amount price-amount-ended">¥2,500<span class="price-off"> （500円OFF）</span></div>
+                </div>
+                <div class="price-row price-door">
+                  <div class="price-badge">当日販売</div>
+                  <div class="price-amount">¥3,000</div>
+                </div>
+              </div>
+
+              <div class="closed-notice">
+                <span class="closed-icon">✕</span>
+                <div>
+                  <p class="closed-title">先行予約受付を締め切りました</p>
+                  <p class="closed-body">当日会場にて販売いたします。お早めにお求めください。</p>
+                </div>
+              </div>
+
+              <div class="pickup-notice">
+                <p class="pickup-title">📦 ご予約の方へ — 受け取り方法</p>
+                <ul class="pickup-list">
+                  <li><span class="pickup-label">本祭日程</span>2026年5月23日（土）・24日（日）@ 福生かに坂公園</li>
+                  <li><span class="pickup-label">受取場所</span>本祭当日、会場内「本部テント」にてお受け取りください</li>
+                  <li><span class="pickup-label">お支払い</span>現金または カニー券 がご利用いただけます</li>
+                  <li><span class="pickup-label">受取方法</span>ご予約時に登録されたお名前をスタッフにお伝えください</li>
+                </ul>
+              </div>
+
+            </div>
+          </div>
 
           <!-- 手拭い -->
           <div class="product-card">
@@ -676,21 +694,36 @@
             </div>
           </div>
 
-          <!-- アイロン圧着フィルム -->
+          <!-- アイロン熱転写シート（DTF） -->
           <div class="product-card">
             <div style="border-radius:4px 4px 0 0;overflow:hidden;background:#e4e4de;">
-              <img src="images/acchaku.jpg" alt="アイロン圧着フィルム" loading="lazy" style="width:100%;height:auto;display:block;">
+              <img src="images/acchaku.jpg" alt="アイロン熱転写シート（DTF）" loading="lazy" style="width:100%;height:auto;display:block;">
             </div>
             <div class="product-card-body">
-              <p class="product-name">アイロン圧着フィルム</p>
+              <p class="product-name">アイロン熱転写シート（DTF）</p>
               <p class="product-sub">
-                当日会場にてお好きなアイテムにその場で圧着できます。丸ロゴ・横ロゴの2種類からお選びください。<br>
-                フィルムのみ持ち帰りも可能です。ご自宅でのアイロン圧着方法は下記の動画をご参照ください。
+                当日会場にてお好きなアイテムにその場で熱転写できます。持ち帰りも可能です。ご自宅での熱転写方法は下記の動画をご参照ください。
               </p>
-              <span class="product-price-tag">価格未定</span>
+
+              <div class="acchaku-variants">
+                <div class="acchaku-row">
+                  <div class="acchaku-label">
+                    <span class="acchaku-type">丸ロゴ</span>
+                    <span class="acchaku-spec">直径 8cm</span>
+                  </div>
+                  <span class="product-price-tag">600 カニー</span>
+                </div>
+                <div class="acchaku-row">
+                  <div class="acchaku-label">
+                    <span class="acchaku-type">横ロゴ <span class="acchaku-badge">お子様向け</span></span>
+                    <span class="acchaku-spec">横幅 21cm</span>
+                  </div>
+                  <span class="product-price-tag">1,000 カニー</span>
+                </div>
+              </div>
 
               <div class="yt-wrap">
-                <p class="yt-label">アイロン圧着 やり方ガイド</p>
+                <p class="yt-label">アイロン熱転写 やり方ガイド</p>
                 <div class="yt-frame">
                   <iframe width="560" height="315" src="https://www.youtube.com/embed/V0fpJbq1ynA?si=hjOwuwToETaLnU24" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                 </div>
@@ -700,7 +733,7 @@
 
         </div><!-- /product-list -->
       </div>
-    </section><!-- /other-goods -->
+    </section><!-- /goods -->
 
   </main>
 
