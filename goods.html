@@ -521,6 +521,35 @@
       border-top: 1px solid rgba(66,66,66,0.08);
       padding-top: 1.2rem;
     }
+    .yt-tip {
+      background: #f0fdf4;
+      border: 1px solid rgba(46,125,50,0.2);
+      border-left: 3px solid var(--forest);
+      border-radius: 4px;
+      padding: 0.9rem 1rem;
+      margin-bottom: 1.2rem;
+    }
+    .yt-tip-title {
+      font-size: 0.78rem; font-weight: 700;
+      color: var(--forest); margin-bottom: 0.4rem;
+      letter-spacing: 0.04em;
+    }
+    .yt-tip-body {
+      font-size: 0.78rem; line-height: 1.65;
+      color: rgba(66,66,66,0.7); margin-bottom: 0.6rem;
+    }
+    .yt-tip-list {
+      list-style: none; padding: 0;
+      display: flex; flex-direction: column; gap: 0.25rem;
+    }
+    .yt-tip-list li {
+      font-size: 0.78rem; color: rgba(66,66,66,0.72);
+      padding-left: 1rem; position: relative;
+    }
+    .yt-tip-list li::before {
+      content: '–'; position: absolute; left: 0;
+      color: var(--forest);
+    }
     .yt-label {
       font-size: 0.72rem; font-weight: 700;
       letter-spacing: 0.14em; text-transform: uppercase;
@@ -724,6 +753,15 @@
 
               <div class="yt-wrap">
                 <p class="yt-label">アイロン熱転写 やり方ガイド</p>
+                <div class="yt-tip">
+                  <p class="yt-tip-title">💡 クッキングシートの代用品</p>
+                  <p class="yt-tip-body">アイロン転写の際、クッキングシート（シリコンペーパー）の代わりに以下が使えます。アイロンの熱を均一に伝えつつ、転写紙がアイロンに貼り付くのを防ぐ目的で使用します。</p>
+                  <ul class="yt-tip-list">
+                    <li>薄手の綿の布（ハンカチやバンダナ）</li>
+                    <li>トレーシングペーパー</li>
+                    <li>クッキングペーパー（不織布タイプ）</li>
+                  </ul>
+                </div>
                 <div class="yt-frame">
                   <iframe width="560" height="315" src="https://www.youtube.com/embed/V0fpJbq1ynA?si=hjOwuwToETaLnU24" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                 </div>
