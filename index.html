@@ -702,6 +702,32 @@
     }
 
     /* ═══════════════════════════════════
+       MAP
+    ═══════════════════════════════════ */
+    .map-section {
+      background: var(--paper2);
+      padding: 5rem 0 5.5rem;
+    }
+    .map-section .container {
+      max-width: 1280px;
+    }
+    .map-img-wrap {
+      margin-top: 2.5rem;
+      max-width: 1250px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .map-img-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 4px;
+    }
+    @media (max-width: 767px) {
+      .map-section { padding: 3.5rem 0 4rem; }
+    }
+
+    /* ═══════════════════════════════════
        EXTRA LIVE / 支援ライブ
     ═══════════════════════════════════ */
     .extra-live {
@@ -1798,6 +1824,7 @@
           <div class="dropdown-menu">
             <a href="#lineup">Lineup</a>
             <a href="#timetable">Timetable</a>
+            <a href="#map">Map</a>
             <a href="#gallery">Gallery</a>
             <a href="#access">Access</a>
             <a href="#notes">Notes</a>
@@ -1822,6 +1849,7 @@
       <span class="mobile-group-label">Home</span>
       <a class="mobile-sub" href="#lineup">Lineup</a>
       <a class="mobile-sub" href="#timetable">Timetable</a>
+      <a class="mobile-sub" href="#map">Map</a>
       <a class="mobile-sub" href="#gallery">Gallery</a>
       <a class="mobile-sub" href="#access">Access</a>
       <a class="mobile-sub" href="#notes">Notes</a>
@@ -2028,6 +2056,17 @@
         <img src="images/timetable_ol.jpg" alt="カニ坂ロックフェスティバル2026 タイムテーブル" loading="lazy">
       </div>
     </section><!-- /timetable -->
+
+    <!-- ═══ MAP ═══ -->
+    <section id="map" class="map-section">
+      <div class="container">
+        <span class="eyebrow reveal">Map</span>
+        <h2 class="section-heading reveal d1">会場マップ</h2>
+      </div>
+      <div class="map-img-wrap reveal d2">
+        <img src="images/kani-map.jpg" alt="カニ坂ロックフェスティバル2026 会場マップ" loading="lazy">
+      </div>
+    </section><!-- /map -->
 
     <!-- ═══ EX LIVE BANNER ═══ -->
     <section class="extralive-banner-section">
