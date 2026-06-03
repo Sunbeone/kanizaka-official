@@ -276,6 +276,34 @@
     .submit-btn:hover { background: var(--forest2); transform: translateY(-2px); }
     .submit-btn:disabled { background: rgba(66,66,66,0.2); cursor: not-allowed; transform: none; }
 
+    /* Privacy note */
+    .form-privacy-note {
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      border-left: 4px solid #dc2626;
+      border-radius: 4px;
+      padding: 0.9rem 1rem;
+      margin-bottom: 1rem;
+    }
+    .form-privacy-title {
+      font-size: 0.84rem; font-weight: 700;
+      color: #dc2626; margin-bottom: 0.55rem;
+      letter-spacing: 0.04em;
+    }
+    .form-privacy-list {
+      list-style: none; padding: 0;
+      display: flex; flex-direction: column; gap: 0.45rem;
+    }
+    .form-privacy-list li {
+      font-size: 0.8rem; line-height: 1.7;
+      color: rgba(66,66,66,0.78);
+      padding-left: 1rem; position: relative;
+    }
+    .form-privacy-list li::before {
+      content: '–'; position: absolute; left: 0; color: #dc2626;
+    }
+    .form-privacy-list strong { color: var(--charcoal); }
+
     /* Request note */
     .form-request-note {
       background: #fff8e1;
@@ -429,6 +457,15 @@
           📌 写真や動画は<strong>厳選して</strong>投稿をお願いします。<br>
           お一人あたり <strong>写真10枚・動画2本</strong> まで。<br>
           動画は <strong>1分以内・200MB以内</strong> を目安にしてください。
+        </div>
+
+        <div class="form-privacy-note">
+          <p class="form-privacy-title">🙅 肖像権・プライバシーについて</p>
+          <ul class="form-privacy-list">
+            <li><strong>顔が写っている写真・動画</strong>は、事前に本人の掲載許可を得たものだけをアップロードしてください。</li>
+            <li><strong>お子様の写真</strong>は特にご注意ください。他のご家族のお子様が写っている場合は、必ず保護者の許可を確認してからアップロードしてください。</li>
+            <li>許可の確認が取れていない場合は、<strong>ステージ・DJブース・出店の写真</strong>など、個人の顔が特定されないものに限定してください。</li>
+          </ul>
         </div>
         <p class="form-deadline">⏰ 受付締切：2026年6月15日（月）</p>
 
