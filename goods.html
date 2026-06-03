@@ -212,6 +212,26 @@
       color: rgba(66,66,66,0.5);
     }
     .hdr-mobile a.mobile-sub:hover { color: var(--forest); }
+    .hdr-nav .nav-cta {
+      background: var(--forest);
+      color: #fff !important;
+      text-shadow: none !important;
+      padding: 0.38rem 1rem;
+      border-radius: 2px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .hdr-nav .nav-cta:hover { background: var(--forest2); transform: translateY(-1px); }
+    .hdr-nav .nav-cta::after { display: none !important; }
+    .hdr-mobile .nav-cta-mobile {
+      background: var(--forest);
+      color: #fff !important;
+      font-weight: 700;
+      margin: 0.5rem 1rem;
+      border-radius: 2px;
+      text-align: center;
+    }
 
     /* ═══ PAGE HERO ═══ */
     .page-hero {
@@ -386,6 +406,50 @@
     .closed-body {
       font-size: 0.82rem; line-height: 1.7;
       color: rgba(66,66,66,0.65);
+    }
+
+    /* SOLD OUT */
+    .product-img-soldout {
+      position: relative;
+      border-radius: 4px 4px 0 0;
+      overflow: hidden;
+      background: #e4e4de;
+    }
+    .product-img-soldout img {
+      width: 100%; height: auto; display: block;
+      filter: grayscale(30%) brightness(0.88);
+    }
+    .soldout-badge {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%) rotate(-8deg);
+      background: rgba(20,20,20,0.82);
+      color: #fff;
+      font-size: clamp(1.4rem, 5vw, 2.2rem);
+      font-weight: 900;
+      letter-spacing: 0.18em;
+      padding: 0.45em 1em;
+      border: 3px solid rgba(255,255,255,0.7);
+      border-radius: 4px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      pointer-events: none;
+      backdrop-filter: blur(2px);
+    }
+    .soldout-notice {
+      display: flex; align-items: center; gap: 1rem;
+      background: var(--charcoal);
+      border-radius: 4px;
+      padding: 1rem 1.2rem;
+      margin-top: 1.2rem;
+    }
+    .soldout-notice-icon { font-size: 1.4rem; flex-shrink: 0; }
+    .soldout-notice-title {
+      font-size: 0.9rem; font-weight: 700;
+      color: #fff; margin-bottom: 0.2rem; letter-spacing: 0.06em;
+    }
+    .soldout-notice-body {
+      font-size: 0.78rem; color: rgba(255,255,255,0.55); line-height: 1.6;
     }
 
     .deadline-notice {
@@ -635,6 +699,7 @@
         </div>
         <a href="extralive.html">Ex Live</a>
         <a href="goods.html" style="color:var(--forest2)">Goods</a>
+        <a href="photo-submit.html" class="nav-cta">📷 写真投稿</a>
       </nav>
       <button class="hdr-ham" id="hdrHam" aria-label="メニューを開く">
         <span></span><span></span><span></span>
@@ -653,6 +718,7 @@
       <a class="mobile-sub" href="about.html#currency">Currency</a>
       <a href="extralive.html">Ex Live</a>
       <a href="goods.html">Goods</a>
+      <a href="photo-submit.html" class="nav-cta-mobile">📷 写真投稿</a>
     </nav>
   </header>
 
@@ -672,40 +738,31 @@
 
           <!-- オフィシャルTシャツ -->
           <div class="product-card">
-            <div style="border-radius:4px 4px 0 0;overflow:hidden;background:#e4e4de;">
-              <img src="images/TshirtsSample.jpg" alt="カニ坂ロックフェスティバル2026 オフィシャルTシャツ" loading="lazy" style="width:100%;height:auto;display:block;">
+            <div class="product-img-soldout">
+              <img src="images/TshirtsSample.jpg" alt="カニ坂ロックフェスティバル2026 オフィシャルTシャツ" loading="lazy">
+              <span class="soldout-badge">Sold Out</span>
             </div>
             <div class="product-card-body">
               <p class="product-name">オフィシャルTシャツ</p>
               <p class="product-sub">カニ坂ロックフェスティバル2026 オフィシャルTシャツです。</p>
 
-              <div class="price-table">
-                <div class="price-row price-preorder price-ended">
-                  <div class="price-badge">先行予約 <span class="ended-tag">受付終了</span></div>
-                  <div class="price-amount price-amount-ended">¥2,500<span class="price-off"> （500円OFF）</span></div>
+              <div class="soldout-notice">
+                <span class="soldout-notice-icon">🎉</span>
+                <div>
+                  <p class="soldout-notice-title">完売御礼 — SOLD OUT</p>
+                  <p class="soldout-notice-body">おかげさまで全数完売しました。ありがとうございました！</p>
                 </div>
-                <div class="price-row price-door">
+              </div>
+
+              <div class="price-table" style="margin-top:1.2rem;">
+                <div class="price-row price-preorder price-ended">
+                  <div class="price-badge">先行予約</div>
+                  <div class="price-amount price-amount-ended">¥2,500</div>
+                </div>
+                <div class="price-row price-door" style="opacity:0.45;">
                   <div class="price-badge">当日販売</div>
                   <div class="price-amount">¥3,000</div>
                 </div>
-              </div>
-
-              <div class="closed-notice">
-                <span class="closed-icon">✕</span>
-                <div>
-                  <p class="closed-title">先行予約受付を締め切りました</p>
-                  <p class="closed-body">当日会場にて販売いたします。お早めにお求めください。</p>
-                </div>
-              </div>
-
-              <div class="pickup-notice">
-                <p class="pickup-title">📦 ご予約の方へ — 受け取り方法</p>
-                <ul class="pickup-list">
-                  <li><span class="pickup-label">本祭日程</span>2026年5月23日（土）・24日（日）@ 福生かに坂公園</li>
-                  <li><span class="pickup-label">受取場所</span>本祭当日、会場内「本部テント」にてお受け取りください</li>
-                  <li><span class="pickup-label">お支払い</span>現金または カニー券 がご利用いただけます</li>
-                  <li><span class="pickup-label">受取方法</span>ご予約時に登録されたお名前をスタッフにお伝えください</li>
-                </ul>
               </div>
 
             </div>

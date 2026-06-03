@@ -286,6 +286,26 @@
       border-bottom-color: rgba(66,66,66,0.04);
     }
     .hdr-mobile a.mobile-sub:hover { color: var(--forest); }
+    .hdr-nav .nav-cta {
+      background: var(--forest);
+      color: #fff !important;
+      text-shadow: none !important;
+      padding: 0.38rem 1rem;
+      border-radius: 2px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .hdr-nav .nav-cta:hover { background: var(--forest2); transform: translateY(-1px); }
+    .hdr-nav .nav-cta::after { display: none !important; }
+    .hdr-mobile .nav-cta-mobile {
+      background: var(--forest);
+      color: #fff !important;
+      font-weight: 700;
+      margin: 0.5rem 1rem;
+      border-radius: 2px;
+      text-align: center;
+    }
 
     /* ═══ PAGE HERO (About) ═══ */
     .page-hero {
@@ -645,6 +665,7 @@
         </div>
         <a href="extralive.html">Ex Live</a>
         <a href="goods.html">Goods</a>
+        <a href="photo-submit.html" class="nav-cta">📷 写真投稿</a>
       </nav>
       <button class="hdr-ham" id="hdrHam" aria-label="メニューを開く">
         <span></span><span></span><span></span>
@@ -663,6 +684,7 @@
       <a class="mobile-sub" href="#currency">Currency</a>
       <a href="extralive.html">Ex Live</a>
       <a href="goods.html">Goods</a>
+      <a href="photo-submit.html" class="nav-cta-mobile">📷 写真投稿</a>
     </nav>
   </header>
 
