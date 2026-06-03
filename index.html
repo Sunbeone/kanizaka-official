@@ -6,7 +6,7 @@
   <meta name="description" content="1970年代から福生のカニ坂公園で続く、自由とDIY精神を掲げた入場無料の野外フェス。地元のローカルバンドから多彩な演者が集い、多摩川沿いの開放的な空間で共演します。個性豊かな飲食店や雑貨の出店も並び、地域と音楽が一体となる手作り感溢れる伝説的なイベントです。">
   <meta property="og:title"       content="福生カニ坂ロックフェスティバル 2026 vol.41">
   <meta property="og:description" content="2026年5月22日（金）〜24日（日）開催。ご来場ありがとうございました！また来年 vol.42 でお会いしましょう。">
-  <meta property="og:image"       content="images/kani.jpg">
+  <meta property="og:image"       content="https://www.kanizaka.com/images/kani.jpg">
   <title>福生カニ坂ロックフェスティバル</title>
 
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -2063,7 +2063,7 @@
 
 
     <!-- ═══ COUNTDOWN BAR ═══ -->
-    <div class="countdown-bar" id="countdownBar">
+    <div class="countdown-bar" id="countdownBar" style="display:none">
       <p class="countdown-text">
         <span>カニ坂ロックフェスまであと</span>
         <span class="countdown-num" id="countdownNum">…</span>
@@ -3025,12 +3025,13 @@
       var diff   = Math.ceil((target - now) / (1000 * 60 * 60 * 24));
       if (diff > 0) {
         numEl.textContent = diff;
+        bar.style.display = '';
       } else if (diff === 0) {
         bar.querySelector('.countdown-text').innerHTML =
           '<span>🎸 いよいよ今日！カニ坂ロックフェス開幕！ 🎸</span>';
-      } else {
-        bar.style.display = 'none';
+        bar.style.display = '';
       }
+      /* diff < 0（終了後）は display:none のまま何もしない */
     }());
 
     /* ─────────────────────────────────
