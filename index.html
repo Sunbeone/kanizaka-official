@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="1970年代から福生のカニ坂公園で続く、自由とDIY精神を掲げた入場無料の野外フェス。地元のローカルバンドから多彩な演者が集い、多摩川沿いの開放的な空間で共演します。個性豊かな飲食店や雑貨の出店も並び、地域と音楽が一体となる手作り感溢れる伝説的なイベントです。">
   <meta property="og:title"       content="福生カニ坂ロックフェスティバル 2026 vol.41">
-  <meta property="og:description" content="前夜祭 5月22日（金）／本祭 5月23日（土）・24日（日） — 入場無料">
+  <meta property="og:description" content="2026年5月22日（金）〜24日（日）開催。ご来場ありがとうございました！また来年 vol.42 でお会いしましょう。">
   <meta property="og:image"       content="images/kani.jpg">
   <title>福生カニ坂ロックフェスティバル</title>
 
@@ -383,6 +383,26 @@
       text-shadow: 0 1px 12px rgba(0,0,0,0.65);
       animation: fadeUp 1.1s 0.5s var(--ease-expo) both;
       margin-bottom: 0;
+    }
+    .hero-thanks {
+      font-size: clamp(1.6rem, 4.5vw, 3rem);
+      font-weight: 300;
+      letter-spacing: 0.14em;
+      color: rgba(255,255,255,0.95);
+      text-shadow: 0 2px 20px rgba(0,0,0,0.7);
+      margin-top: 1.6rem;
+      margin-bottom: 0.5rem;
+      animation: fadeUp 1.1s 0.64s var(--ease-expo) both;
+      font-family: 'Noto Serif JP', serif;
+    }
+    .hero-next {
+      font-size: clamp(0.72rem, 1.8vw, 0.95rem);
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      color: rgba(255,255,255,0.55);
+      text-shadow: 0 1px 8px rgba(0,0,0,0.5);
+      animation: fadeUp 1.0s 0.82s var(--ease-expo) both;
+      text-transform: uppercase;
     }
     .hero-chips {
       display: flex; align-items: center; gap: 2.2rem;
@@ -1291,6 +1311,32 @@
     .gallery .container { padding-bottom: 0; }
     .gallery .eyebrow { color: var(--forest2); }
     .gallery .section-heading { color: rgba(255,255,255,0.88); }
+    .gallery-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+    .gallery-submit-link {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--charcoal);
+      background: #fff;
+      border: none;
+      border-radius: 2px;
+      padding: 0.55rem 1.2rem;
+      white-space: nowrap;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+      transition: background 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .gallery-submit-link:hover {
+      background: var(--forest);
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+    }
     .gallery-desc {
       font-size: 0.88rem;
       color: rgba(255,255,255,0.32);
@@ -1426,6 +1472,40 @@
       .gallery { padding: 4rem 0 0; }
       .gallery-desc { margin-bottom: 2rem; }
     }
+
+    /* ═══════════════════════════════════
+       PHOTO SUBMIT BANNER
+    ═══════════════════════════════════ */
+    .photo-banner-section {
+      background: var(--forest);
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .photo-banner-link {
+      display: block; padding: 1.4rem 1.5rem;
+      transition: background 0.2s;
+    }
+    .photo-banner-link:hover { background: rgba(0,0,0,0.08); }
+    .photo-banner-inner {
+      max-width: 1280px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1.2rem; flex-wrap: wrap;
+    }
+    .photo-banner-eyebrow {
+      display: block; font-size: 0.68rem; letter-spacing: 0.28em;
+      text-transform: uppercase; color: rgba(255,255,255,0.65);
+      margin-bottom: 0.25rem;
+    }
+    .photo-banner-title {
+      font-size: clamp(0.82rem, 2vw, 1rem);
+      font-weight: 600; color: rgba(255,255,255,0.92);
+      letter-spacing: 0.02em;
+    }
+    .photo-banner-cta {
+      font-size: 0.82rem; font-weight: 700; letter-spacing: 0.14em;
+      color: rgba(255,255,255,0.85); white-space: nowrap;
+      transition: transform 0.25s var(--ease-expo);
+    }
+    .photo-banner-link:hover .photo-banner-cta { transform: translateX(4px); }
 
     /* ═══════════════════════════════════
        NOTES / 注意事項
@@ -1840,6 +1920,7 @@
         </div>
         <a href="extralive.html">Ex Live</a>
         <a href="goods.html">Goods</a>
+        <a href="photo-submit.html" style="color:var(--forest2)">写真投稿</a>
       </nav>
       <button class="hdr-ham" id="hdrHam" aria-label="メニューを開く">
         <span></span><span></span><span></span>
@@ -1859,6 +1940,7 @@
       <a class="mobile-sub" href="about.html#currency">Currency</a>
       <a href="extralive.html">Ex Live</a>
       <a href="goods.html">Goods</a>
+      <a href="photo-submit.html">写真投稿</a>
     </nav>
   </header>
 
@@ -1911,25 +1993,9 @@
       <div class="hero-content" id="heroContent">
         <img src="images/logo.png" alt="カニ坂ロックフェスティバル 2026" class="hero-logo">
         <p class="hero-name">福生カニ坂ロックフェスティバル</p>
-        <p class="hero-vol">2026 vol.41</p>
-        <div class="hero-chips">
-          <div class="hero-chip">
-            <span class="hero-chip-label">前夜祭</span>
-            <span class="hero-chip-val">05.22</span>
-            <span class="hero-chip-day">FRI</span>
-          </div>
-          <div class="hero-divider"></div>
-          <div class="hero-chip">
-            <span class="hero-chip-label green">本祭</span>
-            <span class="hero-chip-val bold">05.23–24</span>
-            <span class="hero-chip-day">SAT – SUN</span>
-          </div>
-          <div class="hero-divider"></div>
-          <div class="hero-chip">
-            <span class="hero-chip-label">入場</span>
-            <span class="hero-chip-val">FREE</span>
-          </div>
-        </div>
+        <p class="hero-vol">2026 vol.41 — 2026.05.22–24 開催</p>
+        <p class="hero-thanks">ありがとうございました</p>
+        <p class="hero-next">See you next year — vol.42</p>
       </div>
 
     </section><!-- /hero -->
@@ -2082,6 +2148,19 @@
     </section><!-- /extralive-banner -->
 
     <!-- ═══ GOODS BANNER ═══ -->
+    <!-- ═══ PHOTO SUBMIT BANNER ═══ -->
+    <section class="photo-banner-section">
+      <a href="photo-submit.html" class="photo-banner-link">
+        <div class="photo-banner-inner">
+          <div>
+            <span class="photo-banner-eyebrow">📷 Photo &amp; Video</span>
+            <p class="photo-banner-title">当日の写真・動画を投稿してください — 6月15日まで受付中</p>
+          </div>
+          <span class="photo-banner-cta">投稿フォームへ →</span>
+        </div>
+      </a>
+    </section>
+
     <section class="goods-banner-section">
       <a href="goods.html" class="goods-banner-link" aria-label="カニ坂ロックフェスティバル2026 オフィシャルグッズ">
         <picture>
@@ -2127,7 +2206,10 @@
     <section id="gallery" class="gallery">
       <div class="container">
         <span class="eyebrow reveal">Photo Gallery</span>
-        <h2 class="section-heading reveal d1">ギャラリー</h2>
+        <div class="gallery-title-row reveal d1">
+          <h2 class="section-heading">ギャラリー</h2>
+          <a href="photo-submit.html" class="gallery-submit-link">📷 2026の写真・動画を投稿する →</a>
+        </div>
         <p class="gallery-desc reveal d2">2025 — 昨年の模様</p>
       </div>
 
