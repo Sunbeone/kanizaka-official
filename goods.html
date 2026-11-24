@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="福生カニ坂ロックフェスティバル2026 オフィシャルTシャツ先行予約フォーム。">
+  <meta name="description" content="福生カニ坂ロックフェスティバル2026 公式グッズの記録。">
   <meta property="og:title"       content="Goods — 福生カニ坂ロックフェスティバル 2026">
   <meta property="og:description" content="オフィシャルTシャツ先行予約受付中">
   <meta property="og:image"       content="https://www.kanizaka.com/images/official-t.jpg">
@@ -672,54 +672,44 @@
       font-size: 0.7rem; letter-spacing: 0.12em;
     }
   </style>
+  <link rel="stylesheet" href="festival-nav.css">
+  <script src="festival-nav.js" defer></script>
 </head>
 <body>
 
   <!-- ═══ HEADER ═══ -->
   <header class="hdr" id="hdr">
     <div class="hdr-inner">
-      <nav class="hdr-nav">
-        <div class="nav-dropdown">
-          <a href="index.html" class="dropdown-parent">Home <i class="nav-caret"></i></a>
-          <div class="dropdown-menu">
-            <a href="index.html#lineup">Lineup</a>
-            <a href="index.html#timetable">Timetable</a>
-            <a href="index.html#gallery">Gallery</a>
-            <a href="index.html#access">Access</a>
-            <a href="index.html#notes">Notes</a>
-          </div>
-        </div>
-        <div class="nav-dropdown">
-          <a href="about.html" class="dropdown-parent">About <i class="nav-caret"></i></a>
-          <div class="dropdown-menu">
-            <a href="about.html#message">Message</a>
-            <a href="about.html#concept">Concept</a>
-            <a href="about.html#currency">Currency</a>
-          </div>
-        </div>
-        <a href="extralive.html">Ex Live</a>
-        <a href="goods.html" style="color:var(--forest2)">Goods</a>
-        <a href="photo-submit.html" class="nav-cta">📷 写真投稿</a>
-      </nav>
-      <button class="hdr-ham" id="hdrHam" aria-label="メニューを開く">
+      <nav class="hdr-nav" aria-label="メインメニュー"><div class="festival-nav-group"><a class="festival-parent" href="index.html">Home</a><details class="festival-menu" name="festival-nav"><summary aria-label="Homeのサブメニュー"><i class="nav-caret" aria-hidden="true"></i></summary><div class="dropdown-menu"><a href="index.html#top">開催日程</a>
+<a href="index.html#gallery">写真ギャラリー</a>
+<a href="index.html#access">アクセス</a>
+<a href="index.html#notes">注意事項</a></div></details></div>
+<div class="festival-nav-group"><a class="festival-parent" href="about.html">About</a><details class="festival-menu" name="festival-nav"><summary aria-label="Aboutのサブメニュー"><i class="nav-caret" aria-hidden="true"></i></summary><div class="dropdown-menu"><a href="about.html#message">実行委員長より</a>
+<a href="about.html#concept">カニ坂とは</a>
+<a href="about.html#currency">カニー券</a></div></details></div>
+<div class="festival-nav-group"><a class="festival-parent" href="archive.html">Archive</a><details class="festival-menu" name="festival-nav"><summary aria-label="Archiveのサブメニュー"><i class="nav-caret" aria-hidden="true"></i></summary><div class="dropdown-menu"><a href="archive.html">2026 開催記録</a>
+<a href="archive.html#lineup">出演者</a>
+<a href="archive.html#timetable">タイムテーブル</a>
+<a href="archive.html#map">会場マップ</a>
+<a href="archive.html#ex-live">EX LIVE</a>
+<a href="goods.html">GOODS</a></div></details></div></nav>
+      <button class="hdr-ham" id="hdrHam" aria-controls="hdrMobile" aria-expanded="false" aria-label="メニューを開く">
         <span></span><span></span><span></span>
       </button>
     </div>
-    <nav class="hdr-mobile" id="hdrMobile">
-      <span class="mobile-group-label">Home</span>
-      <a class="mobile-sub" href="index.html#lineup">Lineup</a>
-      <a class="mobile-sub" href="index.html#timetable">Timetable</a>
-      <a class="mobile-sub" href="index.html#gallery">Gallery</a>
-      <a class="mobile-sub" href="index.html#access">Access</a>
-      <a class="mobile-sub" href="index.html#notes">Notes</a>
-      <span class="mobile-group-label">About</span>
-      <a class="mobile-sub" href="about.html#message">Message</a>
-      <a class="mobile-sub" href="about.html#concept">Concept</a>
-      <a class="mobile-sub" href="about.html#currency">Currency</a>
-      <a href="extralive.html">Ex Live</a>
-      <a href="goods.html">Goods</a>
-      <a href="photo-submit.html" class="nav-cta-mobile">📷 写真投稿</a>
-    </nav>
+    <nav class="hdr-mobile" id="hdrMobile" aria-label="モバイルメニュー"><div class="festival-nav-group"><a class="festival-parent" href="index.html">Home</a><details class="festival-mobile-group"><summary aria-label="Homeのサブメニュー"><i class="nav-caret" aria-hidden="true"></i></summary><a href="index.html#top">開催日程</a>
+<a href="index.html#gallery">写真ギャラリー</a>
+<a href="index.html#access">アクセス</a>
+<a href="index.html#notes">注意事項</a></details></div>
+<div class="festival-nav-group"><a class="festival-parent" href="about.html">About</a><details class="festival-mobile-group"><summary aria-label="Aboutのサブメニュー"><i class="nav-caret" aria-hidden="true"></i></summary><a href="about.html#message">実行委員長より</a>
+<a href="about.html#concept">カニ坂とは</a>
+<a href="about.html#currency">カニー券</a></details></div>
+<div class="festival-nav-group"><a class="festival-parent" href="archive.html">Archive</a><details class="festival-mobile-group"><summary aria-label="Archiveのサブメニュー"><i class="nav-caret" aria-hidden="true"></i></summary><a href="archive.html">2026 開催記録</a>
+<a href="archive.html#lineup">出演者</a>
+<a href="archive.html#timetable">タイムテーブル</a>
+<a href="archive.html#map">会場マップ</a>
+<a href="archive.html#ex-live">EX LIVE</a>
+<a href="goods.html">GOODS</a></details></div></nav>
   </header>
 
   <main>
@@ -727,7 +717,7 @@
     <!-- ═══ PAGE HERO ═══ -->
     <div class="page-hero">
       <div class="page-hero-bg"></div>
-      <h1>GOODS</h1>
+      <a class="archive-back" href="archive.html">← 2026 開催記録</a><h1>GOODS</h1>
     </div>
 
     <!-- ═══ GOODS ═══ -->
@@ -884,12 +874,14 @@
     ham.addEventListener('click', function () {
       var open = mobile.classList.toggle('open');
       ham.classList.toggle('open', open);
+      ham.setAttribute('aria-expanded', String(open));
       ham.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
     });
     mobile.querySelectorAll('a').forEach(function (a) {
       a.addEventListener('click', function () {
         mobile.classList.remove('open');
         ham.classList.remove('open');
+          ham.setAttribute('aria-expanded', 'false');
       });
     });
 

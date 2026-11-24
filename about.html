@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="カニ坂ロックフェスティバルとは。1970年代から福生のカニ坂公園で続く、自由とDIY精神を掲げた入場無料の野外フェス。実行委員長メッセージ・フェスコンセプト・注意事項。">
-  <meta property="og:title"       content="About — 福生カニ坂ロックフェスティバル 2026">
+  <meta name="description" content="多摩川沿いのかに坂公園に、福生のバンドや店、人々が集う。カニ坂ロックフェスティバルの歩み、竹取りから始まる会場づくり、独自通貨カニー券を紹介します。">
+  <meta property="og:title"       content="About — 福生カニ坂ロックフェスティバル">
   <meta property="og:description" content="カニ坂ロックフェスティバルとは / 実行委員長より / 注意事項">
   <meta property="og:image"       content="https://www.kanizaka.com/images/kani.jpg">
   <title>About — 福生カニ坂ロックフェスティバル</title>
@@ -628,6 +628,8 @@
       .hdr-inner { height: 52px; }
     }
   </style>
+  <link rel="stylesheet" href="festival-nav.css">
+  <script src="festival-nav.js" defer></script>
 </head>
 <body>
 
@@ -644,48 +646,36 @@
   <header class="hdr" id="hdr">
     <div class="hdr-inner">
       <a href="index.html" class="hdr-brand"></a>
-      <nav class="hdr-nav">
-        <div class="nav-dropdown">
-          <a href="index.html" class="dropdown-parent">Home <i class="nav-caret"></i></a>
-          <div class="dropdown-menu">
-            <a href="index.html#lineup">Lineup</a>
-            <a href="index.html#timetable">Timetable</a>
-            <a href="index.html#gallery">Gallery</a>
-            <a href="index.html#access">Access</a>
-            <a href="index.html#notes">Notes</a>
-          </div>
-        </div>
-        <div class="nav-dropdown">
-          <a href="about.html" class="dropdown-parent" style="color:var(--forest2)">About <i class="nav-caret"></i></a>
-          <div class="dropdown-menu">
-            <a href="#message">Message</a>
-            <a href="#concept">Concept</a>
-            <a href="#currency">Currency</a>
-          </div>
-        </div>
-        <a href="extralive.html">Ex Live</a>
-        <a href="goods.html">Goods</a>
-        <a href="photo-submit.html" class="nav-cta">📷 写真投稿</a>
-      </nav>
-      <button class="hdr-ham" id="hdrHam" aria-label="メニューを開く">
+      <nav class="hdr-nav" aria-label="メインメニュー"><div class="festival-nav-group"><a class="festival-parent" href="index.html">Home</a><details class="festival-menu" name="festival-nav"><summary aria-label="Homeのサブメニュー"><i class="nav-caret" aria-hidden="true"></i></summary><div class="dropdown-menu"><a href="index.html#top">開催日程</a>
+<a href="index.html#gallery">写真ギャラリー</a>
+<a href="index.html#access">アクセス</a>
+<a href="index.html#notes">注意事項</a></div></details></div>
+<div class="festival-nav-group"><a class="festival-parent" href="about.html">About</a><details class="festival-menu" name="festival-nav"><summary aria-label="Aboutのサブメニュー"><i class="nav-caret" aria-hidden="true"></i></summary><div class="dropdown-menu"><a href="about.html#message">実行委員長より</a>
+<a href="about.html#concept">カニ坂とは</a>
+<a href="about.html#currency">カニー券</a></div></details></div>
+<div class="festival-nav-group"><a class="festival-parent" href="archive.html">Archive</a><details class="festival-menu" name="festival-nav"><summary aria-label="Archiveのサブメニュー"><i class="nav-caret" aria-hidden="true"></i></summary><div class="dropdown-menu"><a href="archive.html">2026 開催記録</a>
+<a href="archive.html#lineup">出演者</a>
+<a href="archive.html#timetable">タイムテーブル</a>
+<a href="archive.html#map">会場マップ</a>
+<a href="archive.html#ex-live">EX LIVE</a>
+<a href="goods.html">GOODS</a></div></details></div></nav>
+      <button class="hdr-ham" id="hdrHam" aria-controls="hdrMobile" aria-expanded="false" aria-label="メニューを開く">
         <span></span><span></span><span></span>
       </button>
     </div>
-    <nav class="hdr-mobile" id="hdrMobile">
-      <span class="mobile-group-label">Home</span>
-      <a class="mobile-sub" href="index.html#lineup">Lineup</a>
-      <a class="mobile-sub" href="index.html#timetable">Timetable</a>
-      <a class="mobile-sub" href="index.html#gallery">Gallery</a>
-      <a class="mobile-sub" href="index.html#access">Access</a>
-      <a class="mobile-sub" href="index.html#notes">Notes</a>
-      <span class="mobile-group-label">About</span>
-      <a class="mobile-sub" href="#message">Message</a>
-      <a class="mobile-sub" href="#concept">Concept</a>
-      <a class="mobile-sub" href="#currency">Currency</a>
-      <a href="extralive.html">Ex Live</a>
-      <a href="goods.html">Goods</a>
-      <a href="photo-submit.html" class="nav-cta-mobile">📷 写真投稿</a>
-    </nav>
+    <nav class="hdr-mobile" id="hdrMobile" aria-label="モバイルメニュー"><div class="festival-nav-group"><a class="festival-parent" href="index.html">Home</a><details class="festival-mobile-group"><summary aria-label="Homeのサブメニュー"><i class="nav-caret" aria-hidden="true"></i></summary><a href="index.html#top">開催日程</a>
+<a href="index.html#gallery">写真ギャラリー</a>
+<a href="index.html#access">アクセス</a>
+<a href="index.html#notes">注意事項</a></details></div>
+<div class="festival-nav-group"><a class="festival-parent" href="about.html">About</a><details class="festival-mobile-group"><summary aria-label="Aboutのサブメニュー"><i class="nav-caret" aria-hidden="true"></i></summary><a href="about.html#message">実行委員長より</a>
+<a href="about.html#concept">カニ坂とは</a>
+<a href="about.html#currency">カニー券</a></details></div>
+<div class="festival-nav-group"><a class="festival-parent" href="archive.html">Archive</a><details class="festival-mobile-group"><summary aria-label="Archiveのサブメニュー"><i class="nav-caret" aria-hidden="true"></i></summary><a href="archive.html">2026 開催記録</a>
+<a href="archive.html#lineup">出演者</a>
+<a href="archive.html#timetable">タイムテーブル</a>
+<a href="archive.html#map">会場マップ</a>
+<a href="archive.html#ex-live">EX LIVE</a>
+<a href="goods.html">GOODS</a></details></div></nav>
   </header>
 
   <main>
@@ -733,9 +723,7 @@
         <div class="concept-header">
           <span class="eyebrow reveal">Concept</span>
           <h2 class="section-heading reveal d1" style="font-size:clamp(1.4rem,3.2vw,2.2rem)">カニ坂ロックフェスティバルとは</h2>
-          <p class="concept-intro reveal d2">
-            1970年代から福生のカニ坂公園で続く、自由とDIY精神を掲げた入場無料の野外フェス。地元のローカルバンドから多彩な演者が集い、多摩川沿いの開放的な空間で共演します。個性豊かな飲食店や雑貨の出店も並び、地域と音楽が一体となる手作り感溢れる伝説的なイベントです。
-          </p>
+          <p class="concept-intro reveal d2">1970年代から福生のカニ坂公園で続く、自由とDIY精神を掲げた入場無料の野外フェス。地元のローカルバンドから多彩な演者が集い、多摩川沿いの開放的な空間で共演します。個性豊かな飲食店や雑貨の出店も並び、地域と音楽が一体となる手作り感溢れる伝説的なイベントです。</p>
         </div>
 
         <div class="concept-grid">
@@ -863,12 +851,14 @@
     ham.addEventListener('click', function () {
       var open = mobile.classList.toggle('open');
       ham.classList.toggle('open', open);
+      ham.setAttribute('aria-expanded', String(open));
       ham.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
     });
     mobile.querySelectorAll('a').forEach(function (a) {
       a.addEventListener('click', function () {
         mobile.classList.remove('open');
         ham.classList.remove('open');
+          ham.setAttribute('aria-expanded', 'false');
       });
     });
 

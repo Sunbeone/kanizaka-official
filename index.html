@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="1970年代から福生のカニ坂公園で続く、自由とDIY精神を掲げた入場無料の野外フェス。地元のローカルバンドから多彩な演者が集い、多摩川沿いの開放的な空間で共演します。個性豊かな飲食店や雑貨の出店も並び、地域と音楽が一体となる手作り感溢れる伝説的なイベントです。">
-  <meta property="og:title"       content="福生カニ坂ロックフェスティバル 2026 vol.41">
-  <meta property="og:description" content="2026年5月22日（金）〜24日（日）開催。ご来場ありがとうございました！また来年 vol.42 でお会いしましょう。">
+  <meta name="description" content="福生カニ坂ロックフェスティバル2027 vol.42 開催決定。5月21日（金）前夜祭、22日（土）・23日（日）本祭。">
+  <meta property="og:title"       content="福生カニ坂ロックフェスティバル 2027 vol.42">
+  <meta property="og:description" content="福生カニ坂ロックフェスティバル2027 vol.42 開催決定。5月21日（金）前夜祭、22日（土）・23日（日）本祭。">
   <meta property="og:image"       content="https://www.kanizaka.com/images/kani.jpg">
   <title>福生カニ坂ロックフェスティバル</title>
 
@@ -247,12 +247,12 @@
       cursor: crosshair;
     }
 
-    /* Background — extra height/top for parallax headroom */
+    /* Frame each photo against the visible hero. */
     .hero-bg {
       position: absolute;
       left: 0; right: 0;
-      top: -30%;
-      height: 160%;
+      top: 0;
+      height: 100%;
       will-change: transform;
     }
     /* Mixed slider — photo & video slides */
@@ -279,29 +279,33 @@
       -webkit-appearance: none;
     }
     .hero-slide img {
-      filter: brightness(0.88);
-      /* 少し大きくしてパン余白を確保 */
-      transform: scale(1.07) translateX(0);
-      will-change: transform;
+      position: relative;
+      filter: brightness(.88);
+      object-position: var(--focus, 50% 50%);
     }
-
-    /* 左→右パン */
-    @keyframes heroPanRight {
-      from { transform: scale(1.07) translateX(-3.5%); }
-      to   { transform: scale(1.07) translateX( 3.5%); }
+    @keyframes heroDrift {
+      from { transform: translate(0, 0) scale(var(--drift-scale, 1.024)); }
+      to { transform: translate(var(--drift-x, 0px), var(--drift-y, 0px)) scale(var(--drift-scale, 1.024)); }
     }
-    /* 右→左パン */
-    @keyframes heroPanLeft {
-      from { transform: scale(1.07) translateX( 3.5%); }
-      to   { transform: scale(1.07) translateX(-3.5%); }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-slide.drifting img {
+        transform-origin: center top;
+        animation: heroDrift 5s ease-in-out both;
+      }
     }
-    .hero-slide img.pan-right {
-      animation: heroPanRight 6s ease-in-out forwards;
+    @media (max-aspect-ratio: 1/1) {
+      .hero-slide img { object-position: var(--portrait-focus, var(--focus)); }
     }
-    .hero-slide img.pan-left {
-      animation: heroPanLeft 6s ease-in-out forwards;
+    @media (max-width: 767px) {
+      /* This portrait starts at the top of the original frame. Reserve the header height above it. */
+      .hero-slide.drummer {
+        padding-top: 52px;
+        box-sizing: border-box;
+        background: linear-gradient(to bottom, #171910, #302d1b);
+        --portrait-focus: 52% 0%;
+      }
+      .hero-slide.drummer img { object-position: 52% top; }
     }
-    .hero-slide img.hero-img-hero00 { object-position: 20% center; }
     /* Slider dots */
     .hero-dots {
       position: absolute;
@@ -396,10 +400,11 @@
       font-family: 'Noto Serif JP', serif;
     }
     .hero-next {
-      font-size: clamp(0.72rem, 1.8vw, 0.95rem);
+      font-size: clamp(0.9rem, 3.2vw, 1.15rem);
       font-weight: 400;
-      letter-spacing: 0.3em;
-      color: rgba(255,255,255,0.55);
+      letter-spacing: 0.12em;
+      line-height: 1.55;
+      color: rgba(255,255,255,0.88);
       text-shadow: 0 1px 8px rgba(0,0,0,0.5);
       animation: fadeUp 1.0s 0.82s var(--ease-expo) both;
       text-transform: uppercase;
@@ -1937,6 +1942,13 @@
       .concept-card-img-wrap { height: 220px; }
     }
   </style>
+  <link rel="stylesheet" href="festival-nav.css">
+  <script src="festival-nav.js" defer></script>
+  <script>
+    if (['#lineup', '#timetable', '#map', '#access', '#notes'].includes(location.hash)) {
+      location.replace('archive.html' + location.hash);
+    }
+  </script>
 </head>
 
 <body>
@@ -1953,50 +1965,36 @@
   <!-- ═══ HEADER ═══ -->
   <header class="hdr" id="hdr">
     <div class="hdr-inner">
-      <nav class="hdr-nav">
-        <div class="nav-dropdown">
-          <a href="#top" class="dropdown-parent">Home <i class="nav-caret"></i></a>
-          <div class="dropdown-menu">
-            <a href="#lineup">Lineup</a>
-            <a href="#timetable">Timetable</a>
-            <a href="#map">Map</a>
-            <a href="#gallery">Gallery</a>
-            <a href="#access">Access</a>
-            <a href="#notes">Notes</a>
-          </div>
-        </div>
-        <div class="nav-dropdown">
-          <a href="about.html" class="dropdown-parent">About <i class="nav-caret"></i></a>
-          <div class="dropdown-menu">
-            <a href="about.html#message">Message</a>
-            <a href="about.html#concept">Concept</a>
-            <a href="about.html#currency">Currency</a>
-          </div>
-        </div>
-        <a href="extralive.html">Ex Live</a>
-        <a href="goods.html">Goods</a>
-        <a href="photo-submit.html" class="nav-cta">📷 写真投稿</a>
-      </nav>
-      <button class="hdr-ham" id="hdrHam" aria-label="メニューを開く">
+      <nav class="hdr-nav" aria-label="メインメニュー"><div class="festival-nav-group"><a class="festival-parent" href="index.html">Home</a><details class="festival-menu" name="festival-nav"><summary aria-label="Homeのサブメニュー"><i class="nav-caret" aria-hidden="true"></i></summary><div class="dropdown-menu"><a href="index.html#top">開催日程</a>
+<a href="index.html#gallery">写真ギャラリー</a>
+<a href="index.html#access">アクセス</a>
+<a href="index.html#notes">注意事項</a></div></details></div>
+<div class="festival-nav-group"><a class="festival-parent" href="about.html">About</a><details class="festival-menu" name="festival-nav"><summary aria-label="Aboutのサブメニュー"><i class="nav-caret" aria-hidden="true"></i></summary><div class="dropdown-menu"><a href="about.html#message">実行委員長より</a>
+<a href="about.html#concept">カニ坂とは</a>
+<a href="about.html#currency">カニー券</a></div></details></div>
+<div class="festival-nav-group"><a class="festival-parent" href="archive.html">Archive</a><details class="festival-menu" name="festival-nav"><summary aria-label="Archiveのサブメニュー"><i class="nav-caret" aria-hidden="true"></i></summary><div class="dropdown-menu"><a href="archive.html">2026 開催記録</a>
+<a href="archive.html#lineup">出演者</a>
+<a href="archive.html#timetable">タイムテーブル</a>
+<a href="archive.html#map">会場マップ</a>
+<a href="archive.html#ex-live">EX LIVE</a>
+<a href="goods.html">GOODS</a></div></details></div></nav>
+      <button class="hdr-ham" id="hdrHam" aria-controls="hdrMobile" aria-expanded="false" aria-label="メニューを開く">
         <span></span><span></span><span></span>
       </button>
     </div>
-    <nav class="hdr-mobile" id="hdrMobile">
-      <span class="mobile-group-label">Home</span>
-      <a class="mobile-sub" href="#lineup">Lineup</a>
-      <a class="mobile-sub" href="#timetable">Timetable</a>
-      <a class="mobile-sub" href="#map">Map</a>
-      <a class="mobile-sub" href="#gallery">Gallery</a>
-      <a class="mobile-sub" href="#access">Access</a>
-      <a class="mobile-sub" href="#notes">Notes</a>
-      <span class="mobile-group-label">About</span>
-      <a class="mobile-sub" href="about.html#message">Message</a>
-      <a class="mobile-sub" href="about.html#concept">Concept</a>
-      <a class="mobile-sub" href="about.html#currency">Currency</a>
-      <a href="extralive.html">Ex Live</a>
-      <a href="goods.html">Goods</a>
-      <a href="photo-submit.html" class="nav-cta-mobile">📷 写真投稿</a>
-    </nav>
+    <nav class="hdr-mobile" id="hdrMobile" aria-label="モバイルメニュー"><div class="festival-nav-group"><a class="festival-parent" href="index.html">Home</a><details class="festival-mobile-group"><summary aria-label="Homeのサブメニュー"><i class="nav-caret" aria-hidden="true"></i></summary><a href="index.html#top">開催日程</a>
+<a href="index.html#gallery">写真ギャラリー</a>
+<a href="index.html#access">アクセス</a>
+<a href="index.html#notes">注意事項</a></details></div>
+<div class="festival-nav-group"><a class="festival-parent" href="about.html">About</a><details class="festival-mobile-group"><summary aria-label="Aboutのサブメニュー"><i class="nav-caret" aria-hidden="true"></i></summary><a href="about.html#message">実行委員長より</a>
+<a href="about.html#concept">カニ坂とは</a>
+<a href="about.html#currency">カニー券</a></details></div>
+<div class="festival-nav-group"><a class="festival-parent" href="archive.html">Archive</a><details class="festival-mobile-group"><summary aria-label="Archiveのサブメニュー"><i class="nav-caret" aria-hidden="true"></i></summary><a href="archive.html">2026 開催記録</a>
+<a href="archive.html#lineup">出演者</a>
+<a href="archive.html#timetable">タイムテーブル</a>
+<a href="archive.html#map">会場マップ</a>
+<a href="archive.html#ex-live">EX LIVE</a>
+<a href="goods.html">GOODS</a></details></div></nav>
   </header>
 
   <main>
@@ -2006,55 +2004,39 @@
 
       <!-- Parallax background (mixed photo + video slider) -->
       <div class="hero-bg" id="heroBg">
-
-        <!-- 0: stage.mp4 -->
-        <div class="hero-slide active" data-type="video">
-          <video src="images/stage.mp4" muted playsinline autoplay preload="auto" id="hslide-v0"></video>
-        </div>
-
-        <!-- 1: hero00.jpg -->
-        <div class="hero-slide" data-type="image">
-          <img src="images/hero00.jpg" alt="" loading="lazy" class="hero-img-hero00">
-        </div>
-
-        <!-- 2: hero1.jpg -->
-        <div class="hero-slide" data-type="image">
-          <img src="images/hero1.jpg" alt="" loading="lazy">
-        </div>
-
-        <!-- 3: cocoon.mp4 -->
-        <div class="hero-slide" data-type="video">
-          <video src="images/cocoon.mp4" muted playsinline autoplay preload="auto" id="hslide-v2"></video>
-        </div>
-
-        <!-- 4: hero3.jpg -->
-        <div class="hero-slide" data-type="image">
-          <img src="images/hero3.jpg" alt="" loading="lazy">
-        </div>
-
+        <div class="hero-slide active drifting" data-type="image" style="--focus: 50% 50%; --drift-y: -1%;"><img src="images/gallery/kanizaka2025_010.jpg" alt=""></div>
+        <div class="hero-slide" data-type="image" style="--focus: 53% 14%; --drift-x: .95%;"><img src="images/gallery/kanizaka2025_031.jpg" alt=""></div>
+        <div class="hero-slide drummer" data-type="image" style="--focus: 45% 0%; --drift-x: -.95%;"><img src="images/gallery/kanizaka2025_017.jpg" alt=""></div>
+        <div class="hero-slide" data-type="image" style="--focus: 50% 3%; --drift-x: .85%; --portrait-focus: 69% center;"><img src="images/hero-2027/img_4810.jpg" alt=""></div>
+        <div class="hero-slide" data-type="image" style="--focus: 50% 26%; --drift-y: -.8%; --portrait-focus: 48% center;"><img src="images/hero-2027/img_7711.jpg" alt=""></div>
+        <div class="hero-slide" data-type="image" style="--focus: 51% 16%; --drift-x: -.85%; --portrait-focus: 52% center;"><img src="images/hero-2027/img_7626.jpg" alt=""></div>
+        <div class="hero-slide" data-type="image" style="--focus: 55% 4%; --drift-x: .9%;"><img src="images/hero-2027/img_7319.jpg" alt=""></div>
+        <div class="hero-slide" data-type="image" style="--focus: 60% 8%; --portrait-focus: 67% top; --drift-x: -.8%;"><img src="images/hero-2027/img_6852.jpg" alt=""></div>
       </div>
       <div class="hero-overlay"></div>
 
       <!-- Slider dots -->
       <div class="hero-dots" id="heroDots">
         <div class="hero-dot active" data-idx="0"></div>
-        <div class="hero-dot"        data-idx="1"></div>
-        <div class="hero-dot"        data-idx="2"></div>
-        <div class="hero-dot"        data-idx="3"></div>
-        <div class="hero-dot"        data-idx="4"></div>
+        <div class="hero-dot" data-idx="1"></div>
+        <div class="hero-dot" data-idx="2"></div>
+        <div class="hero-dot" data-idx="3"></div>
+        <div class="hero-dot" data-idx="4"></div>
+        <div class="hero-dot" data-idx="5"></div>
+        <div class="hero-dot" data-idx="6"></div>
+        <div class="hero-dot" data-idx="7"></div>
       </div>
 
       <!-- Centre content -->
       <div class="hero-content" id="heroContent">
-        <img src="images/logo.png" alt="カニ坂ロックフェスティバル 2026" class="hero-logo">
         <p class="hero-name">福生カニ坂ロックフェスティバル</p>
-        <p class="hero-vol">2026 vol.41 — 2026.05.22–24 開催</p>
-        <p class="hero-thanks">ありがとうございました</p>
-        <p class="hero-next">See you next year — vol.42</p>
+        <p class="hero-vol">2027 vol.42</p>
+        <p class="hero-thanks">開催決定！</p>
+        <p class="hero-next">5月21日（金）前夜祭<br>5月22日（土）・23日（日）本祭</p>
       </div>
 
       <!-- Scroll hint -->
-      <div class="hero-scroll-hint" id="heroScrollHint" onclick="document.getElementById('lineup').scrollIntoView({behavior:'smooth'})">
+      <div class="hero-scroll-hint" id="heroScrollHint" onclick="document.getElementById('festival-links').scrollIntoView({behavior:'smooth'})">
         <span>Scroll</span>
         <div class="hero-scroll-arrow"></div>
       </div>
@@ -2071,171 +2053,7 @@
       </p>
     </div>
 
-    <!-- ═══ LINEUP ═══ -->
-    <section id="lineup" class="lineup">
-
-      <!-- Text (left) -->
-      <div class="lineup-text-col">
-        <div class="lineup-text-inner">
-          <span class="eyebrow reveal">2026 ARTIST LINEUP</span>
-          <h2 class="section-heading reveal d1">ラインナップ決定！</h2>
-
-          <p class="reveal d2">カニ坂ロックフェスティバル2026の本祭・前夜祭の出演者が決定しました。今年はスペシャルゲストとして"宙 &amp; Friends"が待望の帰還！その他の出演者も福生を代表する実力派バンドが勢揃いします。前夜祭に少年発電ホールディングスが初出演、DJブースではUnplugged Liveなど初の試みが盛りだくさん。もちろん飲食・雑貨など出店多数♪今回も盛大に開催しますのでお楽しみにどうぞ！</p>
-
-          <dl class="lineup-overview reveal d2">
-            <dt>開催概要</dt>
-            <dd>福生カニ坂ロックフェスティバル2026 Vol.41</dd>
-            <dd>会場：<a href="https://www.google.com/maps/search/?api=1&query=東京都福生市福生１１８５－１５+福生かに坂公園" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px;">福生かに坂公園</a></dd>
-            <dd>主催：福生カニ坂ロックフェスティバル実行委員会</dd>
-            <dd>後援：福生市</dd>
-            <dd class="free">入場無料</dd>
-          </dl>
-
-          <div class="lineup-schedule reveal d3">
-
-            <div class="lineup-day">
-              <div class="lineup-day-head">
-                <span class="lineup-day-date">5/22 <small>FRI</small></span>
-                <span class="lineup-day-label">前夜祭 17:00〜21:00</span>
-              </div>
-              <div class="lineup-acts-row">
-                <span class="lineup-stage-label">MAIN STAGE：</span>
-                <ul class="lineup-acts">
-                  <li>HEARTBREAK ERIKO BAND</li>
-                  <li>フォースレヴォリューション</li>
-                  <li>the paws</li>
-                  <li>少年発電ホールディングス</li>
-                </ul>
-              </div>
-              <p class="lineup-dj">DJ : 火男 / Hirokick / SION</p>
-            </div>
-
-            <div class="lineup-day">
-              <div class="lineup-day-head">
-                <span class="lineup-day-date">5/23 <small>SAT</small></span>
-                <span class="lineup-day-label">本祭1日目 11:00〜21:00</span>
-              </div>
-              <div class="lineup-acts-row">
-                <span class="lineup-stage-label">MAIN STAGE：</span>
-                <ul class="lineup-acts">
-                  <li>straights</li>
-                  <li>LED</li>
-                  <li>Shorty&amp;BrotherStone</li>
-                  <li>SHIGAISEN</li>
-                  <li>UMURA</li>
-                  <li>LAYD☆BACK☆YARD</li>
-                  <li>カナリア時限爆弾</li>
-                  <li>TV HEAD</li>
-                  <li>殿様 Kinks</li>
-                </ul>
-              </div>
-              <p class="lineup-dj">DJ &amp; Unplugged : 佐伯憲陽 (Live) / 火男 (DJ&amp;MC) / siva-T / Lohra Wydna / DAICHI / Hirokick / Kaname</p>
-            </div>
-
-            <div class="lineup-day">
-              <div class="lineup-day-head">
-                <span class="lineup-day-date">5/24 <small>SUN</small></span>
-                <span class="lineup-day-label">本祭2日目 11:00〜21:00</span>
-              </div>
-              <div class="lineup-acts-row">
-                <span class="lineup-stage-label">MAIN STAGE：</span>
-                <ul class="lineup-acts">
-                  <li>宙 &amp; Friends</li>
-                  <li>cocoon exs</li>
-                  <li>石井明夫 CRAWLER</li>
-                  <li>北澤コイチーズ</li>
-                  <li>煩悩頭RS</li>
-                  <li>Ben's Pop Club</li>
-                  <li>招魂舎痴明</li>
-                  <li>いわのり〜ず</li>
-                  <li>SMOKER'S</li>
-                </ul>
-              </div>
-              <p class="lineup-dj">DJ &amp; Unplugged : サトウリュースケ (Live) / Atsushi K (Live) / Nao.OBA / DAICHI / siva-T / サモハンキンポー / Hirokick</p>
-            </div>
-
-          </div><!-- /lineup-schedule -->
-
-          <p class="lineup-credit reveal d4">ポスターの人物画は例年通り実行委員のJackがイラストを担当、ロゴマークは<a href="https://www.instagram.com/pwr_lab_tokyo/" target="_blank" rel="noopener noreferrer">PWR lab</a>さんが制作、構成／ディレクションをAtsushi Kが担当しました。</p>
-          <a href="about.html" class="lineup-about-btn reveal d5">
-            福生カニ坂ロックフェスティバルとは
-            <span class="btn-arrow">→</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- Poster photo (right) -->
-      <div class="lineup-photo-col">
-        <div class="lineup-photo-wrap" id="lineupPhotoWrap">
-          <img src="images/kanizaka2026-main.jpg" alt="カニ坂ロックフェスティバル2026 メインビジュアル" loading="lazy">
-        </div>
-      </div>
-
-    </section><!-- /lineup -->
-
-    <!-- ═══ TIMETABLE ═══ -->
-    <section id="timetable" class="timetable">
-      <div class="container">
-        <span class="eyebrow reveal">Timetable</span>
-        <h2 class="section-heading reveal d1">タイムテーブル</h2>
-      </div>
-      <div class="timetable-img-wrap reveal d2">
-        <img src="images/timetable_ol.jpg" alt="カニ坂ロックフェスティバル2026 タイムテーブル" loading="lazy">
-      </div>
-    </section><!-- /timetable -->
-
-    <!-- ═══ MAP ═══ -->
-    <section id="map" class="map-section">
-      <div class="container">
-        <span class="eyebrow reveal">Map</span>
-        <h2 class="section-heading reveal d1">会場マップ</h2>
-      </div>
-      <div class="map-img-wrap reveal d2">
-        <img src="images/kani-map.jpg" alt="カニ坂ロックフェスティバル2026 会場マップ" loading="lazy">
-      </div>
-    </section><!-- /map -->
-
-    <!-- ═══ EX LIVE BANNER ═══ -->
-    <section class="extralive-banner-section">
-      <a href="extralive.html" class="extralive-banner-link">
-        <div class="extralive-banner-inner">
-          <div>
-            <span class="extralive-banner-eyebrow">やるぜカニ坂！EXTRA LIVE</span>
-            <p class="extralive-banner-title">支援ライブ — 全4公演のフライヤーはこちら</p>
-          </div>
-          <span class="extralive-banner-cta">詳細を見る →</span>
-        </div>
-      </a>
-    </section><!-- /extralive-banner -->
-
-    <!-- ═══ GOODS BANNER ═══ -->
-    <!-- ═══ PHOTO SUBMIT BANNER ═══ -->
-    <section class="photo-banner-section">
-      <a href="photo-submit.html" class="photo-banner-link">
-        <div class="photo-banner-inner">
-          <div>
-            <span class="photo-banner-eyebrow">📷 Photo &amp; Video</span>
-            <p class="photo-banner-title">当日の写真・動画を投稿してください — 6月15日まで受付中</p>
-          </div>
-          <span class="photo-banner-cta">投稿フォームへ →</span>
-        </div>
-      </a>
-    </section>
-
-    <section class="goods-banner-section">
-      <a href="goods.html" class="goods-banner-link" aria-label="カニ坂ロックフェスティバル2026 オフィシャルグッズ">
-        <picture>
-          <source media="(max-width: 767px)" srcset="images/T-SNS.jpg">
-          <img src="images/official-t.jpg" alt="カニ坂ロックフェスティバル2026 オフィシャルグッズ" loading="lazy">
-        </picture>
-        <div class="goods-banner-overlay">
-          <span class="goods-banner-eyebrow">Goods</span>
-          <p class="goods-banner-title">カニ坂ロックフェスティバル2026<br>オフィシャルグッズのご案内</p>
-          <span class="goods-banner-cta">詳細を見る →</span>
-        </div>
-      </a>
-    </section><!-- /goods-banner -->
-
+    <div id="festival-links" class="festival-links"><a href="about.html#concept">カニ坂ロックフェスティバルとは →</a><a href="archive.html">2026年の開催記録 →</a></div>
     <!-- ═══ GALLERY LIGHTBOX ═══ -->
     <div class="glb-overlay" id="glbOverlay" role="dialog" aria-modal="true" aria-label="ギャラリー拡大表示">
       <button class="glb-close" id="glbClose" aria-label="閉じる">✕</button>
@@ -2269,9 +2087,9 @@
         <span class="eyebrow reveal">Photo Gallery</span>
         <div class="gallery-title-row reveal d1">
           <h2 class="section-heading">ギャラリー</h2>
-          <a href="photo-submit.html" class="gallery-submit-link">📷 2026の写真・動画を投稿する →</a>
+          
         </div>
-        <p class="gallery-desc reveal d2">2025 — 昨年の模様</p>
+        <p class="gallery-desc reveal d2">2025年の会場風景</p>
       </div>
 
       <div class="gallery-grid">
@@ -2479,7 +2297,6 @@
       </div><!-- /gallery-grid -->
     </section><!-- /gallery -->
 
-    <!-- ═══ ACCESS ═══ -->
     <section id="access" class="access">
       <div class="container">
         <span class="eyebrow reveal">Access</span>
@@ -2507,9 +2324,8 @@
           </div>
         </div>
       </div>
-    </section><!-- /access -->
+    </section>
 
-    <!-- ═══ NOTES ═══ -->
     <section id="notes" class="notes">
       <div class="container">
         <span class="eyebrow reveal">Notes</span>
@@ -2538,8 +2354,7 @@
         </div>
       </div>
     </section>
-
-  </main>
+    </main>
 
   <!-- ABOUT LINK BUTTON -->
   <div class="about-link-wrap">
@@ -2624,12 +2439,14 @@
       ham.addEventListener('click', function () {
         var open = mobile.classList.toggle('open');
         ham.classList.toggle('open', open);
+      ham.setAttribute('aria-expanded', String(open));
         ham.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
       });
       mobile.querySelectorAll('a').forEach(function (a) {
         a.addEventListener('click', function () {
           mobile.classList.remove('open');
           ham.classList.remove('open');
+          ham.setAttribute('aria-expanded', 'false');
           ham.setAttribute('aria-label', 'メニューを開く');
         });
       });
@@ -2741,7 +2558,10 @@
         cur = (idx + total) % total;
 
         // Activate next
-        slides[cur].classList.add('active');
+        // Restart the incoming pan, leaving the outgoing photo steady during its fade.
+        slides[cur].classList.remove('drifting');
+        void slides[cur].offsetWidth;
+        slides[cur].classList.add('active', 'drifting');
         dots[cur]  && dots[cur].classList.add('active');
 
         var vid = getVideo(slides[cur]);
@@ -2753,15 +2573,6 @@
           vid._heroHandler = function() { next(); };
           vid.addEventListener('ended', vid._heroHandler, { once: true });
         } else {
-          // Photo slide: 横パンアニメーションをリスタート
-          var img = slides[cur].querySelector('img');
-          if (img) {
-            // クラス削除→リフロー→付け直しでアニメーションをリセット
-            img.classList.remove('pan-right', 'pan-left');
-            void img.offsetWidth; // reflow
-            img.classList.add(cur % 4 === 1 ? 'pan-right' : 'pan-left');
-          }
-          // 写真スライド: IMAGE_DWELL ms 後に次へ
           imgTimer = setTimeout(next, IMAGE_DWELL);
         }
       }
@@ -3020,7 +2831,7 @@
       var numEl = document.getElementById('countdownNum');
       var bar   = document.getElementById('countdownBar');
       if (!numEl) return;
-      var target = new Date('2026-05-23T00:00:00+09:00');
+      var target = new Date('2027-05-21T00:00:00+09:00');
       var now    = new Date();
       var diff   = Math.ceil((target - now) / (1000 * 60 * 60 * 24));
       if (diff > 0) {
