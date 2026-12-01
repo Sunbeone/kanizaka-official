@@ -1941,6 +1941,12 @@
       .concept-grid { gap: 1.8rem; }
       .concept-card-img-wrap { height: 220px; }
     }
+    .audition-news { max-width: 1060px; margin: auto; padding: clamp(32px, 5vw, 72px) 24px; display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: clamp(24px, 5vw, 64px); }
+    .audition-news h2 { font-size: clamp(1.75rem, 3vw, 2.6rem); }
+    .audition-news p { margin: 1em 0; line-height: 1.8; }
+    .audition-news a { color: #204731; text-decoration: underline; text-underline-offset: .25em; }
+    .audition-news img { display: block; width: 100%; height: auto; }
+    @media (max-width: 720px) { .audition-news { grid-template-columns: 1fr; } }
   </style>
   <link rel="stylesheet" href="festival-nav.css">
   <script src="festival-nav.js" defer></script>
@@ -2054,6 +2060,23 @@
     </div>
 
     <div id="festival-links" class="festival-links"><a href="about.html#concept">カニ坂ロックフェスティバルとは →</a><a href="archive.html">2026年の開催記録 →</a></div>
+
+    <section class="audition-news" id="audition-live" aria-labelledby="audition-heading">
+      <div>
+        <h2 id="audition-heading">オーディションLIVE</h2>
+        <p>あなたの一票が決める！未来のカニ坂ニュースター</p>
+        <p><strong><time datetime="2027-02-07">2027年2月7日（日）</time>　Chicken Shack</strong><br>
+          開場 17:00 ／ 開演 17:30</p>
+        <p>出演：NDORI、PENTA2、常時ヒゲメガネ、kRock's<br>
+          Guest Live：殿様Kinks<br>support DJ：中野&amp;salt</p>
+        <p>一般 ¥2,000＋1Drink ／ 18歳以下 ¥1,000<br>
+          <small>学生証、免許証などをお持ちください。</small></p>
+        <a href="images/audition-live-2027.png">フライヤーを拡大する</a>
+      </div>
+      <a href="images/audition-live-2027.png" aria-label="オーディションLIVEのフライヤーを拡大する">
+        <img src="images/audition-live-2027.png" width="1080" height="1350" loading="lazy" alt="福生カニ坂ロックフェスティバル 2027 Vol.42 オーディションLIVE 告知フライヤー">
+      </a>
+    </section>
     <!-- ═══ GALLERY LIGHTBOX ═══ -->
     <div class="glb-overlay" id="glbOverlay" role="dialog" aria-modal="true" aria-label="ギャラリー拡大表示">
       <button class="glb-close" id="glbClose" aria-label="閉じる">✕</button>
