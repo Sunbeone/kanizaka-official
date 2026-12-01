@@ -9,8 +9,8 @@
   <meta property="og:image"       content="https://www.kanizaka.com/images/kani.jpg">
   <title>福生カニ坂ロックフェスティバル</title>
 
-  <link rel="icon" href="favicon.ico" sizes="any">
-  <link rel="icon" href="images/logo.png" type="image/png">
+  <link rel="icon" href="favicon.ico?v=2027" sizes="any">
+  <link rel="icon" href="images/round-logo-2027.png" sizes="512x512" type="image/png">
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-F64PRL9LPF"></script>
@@ -363,10 +363,13 @@
       to   { opacity: 1; transform: translateY(0); }
     }
     .hero-logo {
-      width: min(260px, 62vw);
-      filter: none;
-      animation: fadeUp 1.4s var(--ease-expo) both;
-      margin-bottom: 2.4rem;
+      position: absolute;
+      z-index: 4;
+      top: 84px;
+      left: clamp(20px, 4vw, 64px);
+      width: clamp(100px, 12vw, 180px);
+      height: auto;
+      filter: drop-shadow(0 2px 5px rgba(0,0,0,.35));
     }
     .hero-name {
       font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', serif;
@@ -1868,11 +1871,11 @@
       /* HERO — 縦を短く */
       .hero {
         height: 60svh;
-        min-height: 360px;
+        min-height: 400px;
       }
 
       /* ロゴ */
-      .hero-logo { width: min(160px, 46vw); margin-bottom: 1rem; }
+      .hero-logo { top: 64px; left: 16px; width: clamp(60px, 17vw, 80px); }
 
       /* イベントタイトル */
       .hero-name {
@@ -2037,6 +2040,8 @@
         <div class="hero-dot" data-idx="6"></div>
         <div class="hero-dot" data-idx="7"></div>
       </div>
+
+      <img class="hero-logo" src="images/round-logo-2027.png" width="512" height="512" alt="カニ坂ロックフェスティバル 2027 丸ロゴ">
 
       <!-- Centre content -->
       <div class="hero-content" id="heroContent">
