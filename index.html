@@ -1945,6 +1945,11 @@
     .audition-news h2 { font-size: clamp(1.75rem, 3vw, 2.6rem); }
     .audition-news p { margin: 1em 0; line-height: 1.8; }
     .audition-news a { color: #204731; text-decoration: underline; text-underline-offset: .25em; }
+    #audition-dialog { margin: auto; padding: 0; border: 0; background: transparent; overflow: visible; max-width: none; max-height: none; }
+    #audition-dialog::backdrop { background: rgba(0, 0, 0, .9); }
+    #audition-dialog img { display: block; width: auto; height: auto; max-width: 96vw; max-height: calc(100vh - 112px); max-height: calc(100dvh - 112px); }
+    #audition-dialog button { position: absolute; right: 0; bottom: calc(100% + 4px); min-height: 44px; padding: 0 12px; color: white; background: #222; border: 1px solid #aaa; border-radius: 4px; cursor: pointer; }
+    html:has(#audition-dialog[open]) { overflow: hidden; }
     .audition-news img { display: block; width: 100%; height: auto; }
     @media (max-width: 720px) { .audition-news { grid-template-columns: 1fr; } }
   </style>
@@ -2078,6 +2083,31 @@
       </a>
     </section>
     <!-- ═══ GALLERY LIGHTBOX ═══ -->
+    <dialog id="audition-dialog" aria-label="オーディションLIVEのフライヤー">
+      <button type="button" autofocus>閉じる ×</button>
+      <img alt="福生カニ坂ロックフェスティバル 2027 オーディションLIVE 告知フライヤー">
+    </dialog>
+    <script>
+      (() => {
+        const dialog = document.getElementById('audition-dialog');
+        if (typeof dialog.showModal !== 'function') return;
+        const section = document.getElementById('audition-live');
+        for (const link of section.querySelectorAll('a[href="images/audition-live-2027.png"]')) {
+          link.setAttribute('aria-haspopup', 'dialog');
+          link.addEventListener('click', event => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            link.focus({preventScroll: true});
+            dialog.querySelector('img').src = link.href;
+            dialog.showModal();
+          });
+        }
+        dialog.querySelector('button').addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', event => {
+          if (event.target === dialog) dialog.close();
+        });
+      })();
+    </script>
     <div class="glb-overlay" id="glbOverlay" role="dialog" aria-modal="true" aria-label="ギャラリー拡大表示">
       <button class="glb-close" id="glbClose" aria-label="閉じる">✕</button>
       <button class="glb-btn glb-prev" id="glbPrev" aria-label="前の写真">&#8249;</button>
